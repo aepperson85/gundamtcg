@@ -2092,7 +2092,7 @@ function renderSubstitutesSection(entries, map, allowed, ctx) {
     if(!subs.length) {
       const alt = [...map.entries()].find(([id, q]) => id !== e.id && q >= 4 && norm(cards[id].name) === norm(o.name));
       const msg = alt
-        ? `Already running ×4 of ${alt[0]}, the same card under another print.`
+        ? `${alt[0]} is the same name and is already at its 4-copy limit in this deck, so it can't cover the gap.`
         : `No close stand-in in your collection. Buying ×${need} is the better path.`;
       html += `<div class="cl-item"><div class="cl-info"><div class="cl-sub">${msg}</div></div></div>`;
       continue;
