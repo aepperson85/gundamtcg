@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Gundam TCG Collection</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -298,6 +299,7 @@ td { padding: 6px 10px; vertical-align: middle; }
   *, .toast, .chip, .qty-btn { transition: none; }
 }
 </style>
+<link rel="stylesheet" href="../assets/theme.css">
 
 <!-- HEADER -->
 <header class="site-header">
@@ -571,7 +573,7 @@ function renderTable() {
       : escHtml(c.color || '');
     const rarityColor = RARITY_COLORS[c.rarity] || 'var(--fg-3)';
     const rarityBadge = c.rarity
-      ? `<span class="rarity-badge" style="color:${rarityColor};background:${rarityColor}22;border:1px solid ${rarityColor}44">${escHtml(c.rarity)}</span>`
+      ? `<span class="rarity-badge" style="color:var(--fg);background:${rarityColor}26;border:1px solid ${rarityColor}66;border-left:4px solid ${rarityColor}">${escHtml(c.rarity)}</span>`
       : '';
     let nameHtml = escHtml(c.name);
     if (q && c.name.toLowerCase().includes(q)) {
