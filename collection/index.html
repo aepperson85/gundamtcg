@@ -199,7 +199,7 @@ tr.owned:hover { background: rgba(68,204,119,.18); }
 
 td { padding: 6px 10px; vertical-align: middle; }
 .td-id {
-  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .82rem;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.05rem;
   color: var(--fg-2); white-space: nowrap; font-variant-numeric: tabular-nums;
   letter-spacing: .02em;
 }
@@ -417,7 +417,7 @@ const RARITY_COLORS = {
   SR:'#ff7744', PR:'#ff88cc', SP:'#44cc77'
 };
 const SET_GROUPS = {
-  'GD01':'GD01', 'GD02':'GD02', 'GD03':'GD03', 'GD04':'GD04', 'GD05':'GD05',
+  'GD01':'GD01', 'GD02':'GD02', 'GD03':'GD03', 'GD04':'GD04', 'GD05':'GD05', 'GD06':'GD06',
   'ST':'Starter', 'EX':'Extra', 'R':'Reprint', 'T':'Token'
 };
 
@@ -485,7 +485,7 @@ function buildSetChips() {
   const el = document.getElementById('setChips');
   const groups = [
     {key:'GD01',label:'GD01'},{key:'GD02',label:'GD02'},{key:'GD03',label:'GD03'},
-    {key:'GD04',label:'GD04'},{key:'GD05',label:'GD05'},
+    {key:'GD04',label:'GD04'},{key:'GD05',label:'GD05'},{key:'GD06',label:'GD06'},
     {key:'ST',label:'Starter'},{key:'EX',label:'Extra'},{key:'R',label:'Reprint'},{key:'T',label:'Token'},
   ];
   groups.forEach(g => {
