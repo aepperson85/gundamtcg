@@ -618,6 +618,30 @@ body::before {
 }
 .cd-action-btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
 
+/* ===== WORKSHOP ===== */
+.ws-count { float: right; font-size: .78rem; font-weight: 600; color: var(--accent); letter-spacing: .03em; }
+.ws-opt { display: flex; align-items: center; gap: 6px; padding: 4px 18px 8px; font-size: .78rem; color: var(--fg-2); cursor: pointer; }
+.ws-opt input { accent-color: var(--accent); }
+.ws-list { max-height: 420px; overflow-y: auto; border-top: 1px solid var(--bdr); }
+.ws-row { display: flex; align-items: center; gap: 8px; padding: 6px 18px; border-bottom: 1px solid var(--bdr); }
+.ws-id { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .95rem; color: var(--fg-2); white-space: nowrap; }
+.ws-name { flex: 1; min-width: 0; font-size: .85rem; color: var(--fg); }
+.ws-name small { display: block; font-size: .68rem; color: var(--fg-3); }
+.ws-own { font-size: .68rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.ws-own.ok { color: var(--pos); background: rgba(68,204,119,.12); }
+.ws-own.short { color: var(--neg, #e0605a); background: rgba(224,96,90,.12); }
+.ws-qty { display: flex; align-items: center; gap: 4px; }
+.ws-qty b { min-width: 14px; text-align: center; font-size: .85rem; }
+.ws-qty button, .ws-add {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .78rem; cursor: pointer;
+  background: none; border: 1px solid var(--bdr); color: var(--fg-3); border-radius: 5px;
+  padding: 2px 8px; transition: color .15s, border-color .15s;
+}
+.ws-qty button:hover, .ws-add:hover { color: var(--accent); border-color: var(--accent); }
+.ws-add { margin-left: 6px; white-space: nowrap; }
+.ws-note { color: var(--accent); }
+.ws-effect { font-style: italic; opacity: .8; }
+
 /* ===== COMPLETION BAR ===== */
 .ds-completion { margin-top: 12px; }
 .ds-compl-bar {
@@ -755,6 +779,7 @@ footer {
 <div class="mode-tabs">
   <button class="mode-tab active" id="tabBuild" onclick="setMode('build')">🃏 Build Around a Card</button>
   <button class="mode-tab" id="tabImprove" onclick="setMode('improve')">⬆️ Improve a Deck</button>
+  <button class="mode-tab" id="tabWorkshop" onclick="setMode('workshop')">🛠 Deck Workshop</button>
 </div>
 
 <!-- ===== MAIN ===== -->
@@ -800,6 +825,26 @@ footer {
       <div class="deck-summary" id="deckSummary"></div>
       <div class="coll-notice" id="collNotice2">
         📦 Collection loaded — showing what you own
+      </div>
+    </div>
+
+    <!-- WORKSHOP MODE -->
+    <div class="panel" id="panelWorkshop" style="display:none">
+      <div class="panel-head">Your Deck <span id="wsCount" class="ws-count"></span></div>
+      <div class="search-wrap">
+        <input class="search-input" id="wsSearch" type="search" placeholder="Add a card by name or ID…" autocomplete="off" aria-label="Add card to deck">
+        <div class="autocomplete" id="wsAutocomplete"></div>
+      </div>
+      <div class="deck-picker">
+        <select class="deck-select" id="wsLoadDeck" aria-label="Start from a reference deck">
+          <option value="">Start from a reference deck (replaces list)…</option>
+        </select>
+      </div>
+      <label class="ws-opt"><input type="checkbox" id="wsOwnedOnly"> Suggest cards I own only</label>
+      <div class="ws-list" id="wsList"></div>
+      <div class="cd-actions">
+        <button class="cd-action-btn secondary" id="wsCopy">Copy list</button>
+        <button class="cd-action-btn secondary" id="wsClear">Clear</button>
       </div>
     </div>
 
@@ -929,6 +974,8 @@ async function loadData() {
 
 function onDataReady() {
   buildDeckPicker();
+  wsLoad();
+  buildWsDeckPicker();
 
   const hasCollection = Object.values(collection).some(q => q > 0);
   if(hasCollection) {
@@ -946,10 +993,14 @@ function setMode(mode) {
   currentMode = mode;
   document.getElementById('tabBuild').classList.toggle('active', mode === 'build');
   document.getElementById('tabImprove').classList.toggle('active', mode === 'improve');
+  document.getElementById('tabWorkshop').classList.toggle('active', mode === 'workshop');
   document.getElementById('panelBuild').style.display = mode === 'build' ? '' : 'none';
   document.getElementById('panelImprove').style.display = mode === 'improve' ? '' : 'none';
+  document.getElementById('panelWorkshop').style.display = mode === 'workshop' ? '' : 'none';
 
-  if(mode === 'build') {
+  if(mode === 'workshop') {
+    renderWorkshop();
+  } else if(mode === 'build') {
     if(anchors.length > 0) showBuildResults(anchors);
     else if(selectedCard) showBuildResults([selectedCard]);
     else resetResults();
@@ -1457,6 +1508,10 @@ function showImproveResults(deckName) {
   });
 
   const missingCount = deckWithOwnership.filter(c => c.ownedQty < c.requiredQty).length;
+  const dmap = new Map(deckCards.map(c => [c.id, c.qty || 1]));
+  const subSec = renderSubstitutesSection(
+    deckCards.map(c => ({ id: c.id, qty: c.qty || 1 })), dmap, deckColorSet(deck), { deckName: deck.name });
+  if(subSec) panel.appendChild(subSec);
   panel.appendChild(renderDeckCardList(deck, deckWithOwnership, missingCount));
 }
 
@@ -1845,6 +1900,388 @@ function computeSkeletonDeck(anchorArr, ownedOnly = false) {
 
   return { skeleton, total };
 }
+
+// ==============================
+// DECK WORKSHOP + SUBSTITUTES
+// ==============================
+const WS_KEY = 'guntcg-workshop';
+const CARD_TYPES = new Set(['Unit', 'Pilot', 'Command', 'Base']);
+let wsDeck = new Map();   // id -> qty (max 4)
+let wsOwnedOnly = false;
+
+function wsLoad() {
+  try {
+    const raw = localStorage.getItem(WS_KEY);
+    if(raw) for(const [id, q] of Object.entries(JSON.parse(raw))) {
+      if(cards[id] && q > 0) wsDeck.set(id, Math.min(4, q));
+    }
+  } catch(e) {}
+}
+function wsSave() {
+  try { localStorage.setItem(WS_KEY, JSON.stringify(Object.fromEntries(wsDeck))); } catch(e) {}
+}
+
+const norm = s => (s || '').toLowerCase().trim();
+const hasCollection = () => Object.values(collection).some(q => q > 0);
+
+// Do these two cards link to each other? (Unit <-> Pilot, by name or trait)
+function cardsPair(a, b) {
+  if(a.type === b.type) return false;
+  const av = norm(a.link_value), bv = norm(b.link_value);
+  if(av && av === norm(b.name)) return true;
+  if(bv && bv === norm(a.name)) return true;
+  if(a.link_type === 'Trait' && av && (b.traits || []).some(t => norm(t) === av)) return true;
+  if(b.link_type === 'Trait' && bv && (a.traits || []).some(t => norm(t) === bv)) return true;
+  return false;
+}
+
+function effectTags(c) {
+  const m = (c.effect || '').match(/[【\[<]([^】\]>]{2,30})[】\]>]/g) || [];
+  return new Set(m.map(x => x.slice(1, -1).replace(/\s+\d+$/, '').toLowerCase()));
+}
+
+function colorsOfMap(map) {
+  const w = {};
+  for(const [id, q] of map) {
+    const col = cards[id] && cards[id].color;
+    if(col && col !== '-') w[col] = (w[col] || 0) + q;
+  }
+  return Object.entries(w).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+}
+function allowedColorSet(map) {
+  const cols = colorsOfMap(map);
+  return cols.length >= 2 ? new Set(cols.slice(0, 2)) : null;
+}
+function deckColorSet(deck) {
+  const cols = (deck.colors || '').split('/').map(s => s.trim()).filter(Boolean);
+  return cols.length >= 2 ? new Set(cols) : null;
+}
+const colorOK = (c, allowed) => !allowed || !c.color || c.color === '-' || allowed.has(c.color);
+
+function traitWeights(map) {
+  const w = {};
+  for(const [id, q] of map) for(const t of (cards[id].traits || [])) w[t] = (w[t] || 0) + q;
+  return w;
+}
+
+// Decks in the database most similar to the current list
+function similarDecks(map, limit = 40) {
+  const ids = [...map.keys()];
+  if(!ids.length) return [];
+  const out = [];
+  for(const d of decks) {
+    const set = new Set((d.cards || []).map(e => e.id));
+    let shared = 0;
+    for(const id of ids) if(set.has(id)) shared++;
+    if(shared > 0) out.push({ deck: d, set, shared, w: shared / ids.length });
+  }
+  out.sort((a, b) => b.w - a.w || b.shared - a.shared);
+  return out.slice(0, limit);
+}
+
+function wsSuggestions() {
+  const ids = [...wsDeck.keys()];
+  if(!ids.length) return { list: [], sims: [] };
+  const tW = traitWeights(wsDeck);
+  const kW = {};
+  for(const [id, q] of wsDeck) for(const k of (cards[id].keywords || [])) {
+    const kk = k.replace(/\s+\d+$/, ''); kW[kk] = (kW[kk] || 0) + q;
+  }
+  const allowed = allowedColorSet(wsDeck);
+  const sims = similarDecks(wsDeck);
+  const sumW = sims.reduce((s, x) => s + x.w * x.w, 0) || 1;
+  const list = [];
+  for(const [id, c] of Object.entries(cards)) {
+    if(!CARD_TYPES.has(c.type)) continue;
+    const have = wsDeck.get(id) || 0;
+    if(have >= 4) continue;
+    if(!colorOK(c, allowed)) continue;
+    if(wsOwnedOnly && (collection[id] || 0) <= have) continue;
+    let score = 0; const reasons = [];
+    const tHit = (c.traits || []).filter(t => tW[t]);
+    if(tHit.length) {
+      score += tHit.reduce((s, t) => s + Math.min(tW[t], 8) * 0.75, 0);
+      reasons.push(tHit.slice(0, 2).join(' · '));
+    }
+    const kHit = (c.keywords || []).map(k => k.replace(/\s+\d+$/, '')).filter(k => kW[k]);
+    if(kHit.length) { score += kHit.length * 1.5; reasons.push(kHit.slice(0, 2).join(' · ')); }
+    const partners = [];
+    for(const oid of ids) {
+      if(oid !== id && cardsPair(c, cards[oid])) partners.push(cards[oid].name);
+    }
+    if(partners.length) {
+      score += 6 + Math.min(partners.length, 3) * 2;
+      reasons.push('Links with ' + [...new Set(partners)].slice(0, 2).join(', '));
+    }
+    let co = 0, n = 0;
+    for(const s of sims) if(s.set.has(id)) { co += s.w * s.w; n++; }
+    if(n) { score += (co / sumW) * 14; reasons.push(`In ${n} of ${sims.length} similar decks`); }
+    if(score >= 3) list.push({ id, c, score, reasons, have });
+  }
+  list.sort((a, b) => b.score - a.score);
+  return { list: list.slice(0, 40), sims };
+}
+
+// Best stand-ins for one card, given the deck it would go into
+function subCandidates(origId, map, allowed, includeUnowned) {
+  const o = cards[origId];
+  const oTags = effectTags(o);
+  const tW = traitWeights(map);
+  const out = [];
+  for(const [id, c] of Object.entries(cards)) {
+    if(id === origId || c.type !== o.type) continue;
+    const inDeck = map.get(id) || 0;
+    if(inDeck >= 4) continue;
+    if(!colorOK(c, allowed)) continue;
+    const avail = (collection[id] || 0) - inDeck;
+    if(!includeUnowned && avail < 1) continue;
+    let s = 0, signal = false; const why = [], notes = [];
+    if(norm(c.name) === norm(o.name)) { s += 40; signal = true; why.push('Same card, different print'); }
+    const dl = Math.abs((+c.level || 0) - (+o.level || 0));
+    const dc = Math.abs((+c.cost || 0) - (+o.cost || 0));
+    s -= dl * 3 + dc * 2;
+    if(o.type === 'Unit') s -= Math.abs((+c.ap || 0) - (+o.ap || 0)) * 2 + Math.abs((+c.hp || 0) - (+o.hp || 0)) * 1.5;
+    if(!dl && !dc) why.push(`Same Lv.${c.level} / cost ${c.cost}`);
+    else notes.push(`Lv.${c.level} / cost ${c.cost} (was Lv.${o.level} / ${o.cost})`);
+    const shT = (c.traits || []).filter(t => (o.traits || []).includes(t));
+    if(shT.length) { s += shT.length * 7; signal = true; why.push('Shares ' + shT.join(', ')); }
+    const shK = (c.keywords || []).filter(k => (o.keywords || []).includes(k));
+    if(shK.length) { s += shK.length * 6; signal = true; why.push('Shares ' + shK.join(', ')); }
+    let tg = 0; for(const t of effectTags(c)) if(oTags.has(t)) tg++;
+    if(tg) { s += tg * 3; if(tg >= 2) signal = true; why.push('Similar triggers'); }
+    for(const t of (c.traits || [])) if(tW[t]) s += Math.min(tW[t], 6) * 0.5;
+    const linkOK = [...map.keys()].some(oid => oid !== origId && oid !== id && cardsPair(c, cards[oid]));
+    if(linkOK) { s += 15; why.push('Has a link partner in this deck'); }
+    else if(c.link_value && (c.type === 'Pilot' || c.type === 'Unit')) { s -= 25; notes.push('No link partner in this deck'); }
+    if(c.color !== o.color) notes.push(`${c.color} instead of ${o.color}`);
+    if(signal && s >= 8) out.push({ id, c, score: s, why, notes, avail });
+  }
+  out.sort((a, b) => b.score - a.score);
+  return out.slice(0, 4);
+}
+
+function snippet(c, n = 130) {
+  const t = (c.effect || '').replace(/\s+/g, ' ').trim();
+  return t.length > n ? t.slice(0, n) + '…' : t;
+}
+
+// Section listing, for each card you are short on, owned stand-ins
+function renderSubstitutesSection(entries, map, allowed, ctx) {
+  if(!hasCollection()) return null;
+  const short = entries
+    .map(e => ({ ...e, own: collection[e.id] || 0 }))
+    .filter(e => cards[e.id] && CARD_TYPES.has(cards[e.id].type) && e.own < e.qty)
+    .sort((a, b) => (b.qty - b.own) - (a.qty - a.own));
+  if(!short.length) return null;
+
+  const block = document.createElement('div');
+  block.className = 'section-block';
+  let html = `<div class="section-head"><span class="section-icon">🔁</span>
+    <span class="section-label">Substitutes From Your Collection</span>
+    <span class="section-count">${short.length}</span></div>
+    <div class="section-sub">Cards you are short on, with the closest stand-ins you own. Checks color, level, cost, traits, triggers and whether a link partner is in the deck.</div>`;
+  if(ctx.deckName) {
+    html += `<div class="skeleton-header"><span class="skeleton-total"></span>
+      <button class="skeleton-copy-btn" onclick="wsOpenDeck(${JSON.stringify(ctx.deckName).replace(/"/g, '&quot;')})">Open in Workshop to swap</button></div>`;
+  }
+  html += '<div class="card-list">';
+  for(const e of short.slice(0, 14)) {
+    const o = cards[e.id], need = e.qty - e.own;
+    const subs = subCandidates(e.id, map, allowed, false);
+    html += `<div class="skeleton-type-row"><span>${e.id} · ${o.name} · ${o.color}</span><span>short ×${need} (own ${e.own}/${e.qty})</span></div>`;
+    if(!subs.length) {
+      const alt = [...map.entries()].find(([id, q]) => id !== e.id && q >= 4 && norm(cards[id].name) === norm(o.name));
+      const msg = alt
+        ? `Already running ×4 of ${alt[0]}, the same card under another print.`
+        : `No close stand-in in your collection. Buying ×${need} is the better path.`;
+      html += `<div class="cl-item"><div class="cl-info"><div class="cl-sub">${msg}</div></div></div>`;
+      continue;
+    }
+    for(const sub of subs) {
+      const k = Math.min(need, sub.avail);
+      const swapBtn = ctx.swap
+        ? `<button class="ws-add" onclick="wsSwap('${e.id}','${sub.id}',${k})">Swap ×${k}</button>` : '';
+      html += `<div class="cl-item">
+        <span class="cl-id">${sub.id}</span>
+        <div class="cl-info">
+          <div class="cl-name">${sub.c.name}</div>
+          <div class="cl-sub">${sub.why.join(' · ')}</div>
+          ${sub.notes.length ? `<div class="cl-sub ws-note">${sub.notes.join(' · ')}</div>` : ''}
+          <div class="cl-sub ws-effect">${snippet(sub.c)}</div>
+        </div>
+        <div class="cl-badges"><span class="cl-badge owned">×${sub.avail} free</span>${swapBtn}</div>
+      </div>`;
+    }
+  }
+  html += '</div>';
+  block.innerHTML = html;
+  return block;
+}
+
+// ----- Workshop UI -----
+function wsAdd(id, delta) {
+  const q = Math.max(0, Math.min(4, (wsDeck.get(id) || 0) + delta));
+  if(q === 0) wsDeck.delete(id); else wsDeck.set(id, q);
+  wsSave(); renderWorkshop();
+}
+function wsSwap(origId, candId, k) {
+  const have = wsDeck.get(origId) || 0;
+  const take = Math.min(k, have);
+  if(!take) return;
+  if(have - take <= 0) wsDeck.delete(origId); else wsDeck.set(origId, have - take);
+  wsDeck.set(candId, Math.min(4, (wsDeck.get(candId) || 0) + take));
+  wsSave(); renderWorkshop();
+}
+function wsLoadFromDeck(deck) {
+  wsDeck = new Map();
+  for(const e of (deck.cards || [])) if(cards[e.id]) wsDeck.set(e.id, Math.min(4, e.qty || 1));
+  wsSave();
+}
+function wsOpenDeck(name) {
+  const deck = decks.find(d => d.name === name);
+  if(!deck) return;
+  wsLoadFromDeck(deck);
+  setMode('workshop');
+}
+
+function buildWsDeckPicker() {
+  const sel = document.getElementById('wsLoadDeck');
+  [...decks].sort((a, b) => (b.format || '').localeCompare(a.format || '') || a.name.localeCompare(b.name))
+    .forEach(d => {
+      const o = document.createElement('option');
+      o.value = d.name; o.textContent = `${d.format || 'GD01'} · ${d.name}`;
+      sel.appendChild(o);
+    });
+  sel.addEventListener('change', () => {
+    const d = decks.find(x => x.name === sel.value);
+    if(d) { wsLoadFromDeck(d); renderWorkshop(); }
+    sel.value = '';
+  });
+}
+
+function renderWorkshopList() {
+  const typeOrder = ['Unit', 'Pilot', 'Command', 'Base'];
+  const rows = [...wsDeck.entries()].map(([id, q]) => ({ id, q, c: cards[id] }))
+    .sort((a, b) => typeOrder.indexOf(a.c.type) - typeOrder.indexOf(b.c.type) || a.id.localeCompare(b.id));
+  const coll = hasCollection();
+  document.getElementById('wsList').innerHTML = rows.length ? rows.map(r => {
+    const own = collection[r.id] || 0;
+    const ownHtml = coll ? `<span class="ws-own ${own >= r.q ? 'ok' : 'short'}">own ${own}</span>` : '';
+    return `<div class="ws-row">
+      <span class="ws-id">${r.id}</span>
+      <span class="ws-name">${r.c.name}<small>${r.c.type} · ${r.c.color}</small></span>
+      ${ownHtml}
+      <span class="ws-qty"><button aria-label="Remove one" onclick="wsAdd('${r.id}',-1)">−</button><b>${r.q}</b><button aria-label="Add one" onclick="wsAdd('${r.id}',1)">+</button></span>
+    </div>`;
+  }).join('') : '<div class="cd-empty">Search for cards to add, or start from a reference deck.</div>';
+  const total = [...wsDeck.values()].reduce((s, q) => s + q, 0);
+  const cols = colorsOfMap(wsDeck);
+  document.getElementById('wsCount').textContent =
+    `${total}/50${cols.length ? ' · ' + cols.slice(0, 3).join('/') : ''}${total > 50 ? ' (over 50)' : ''}`;
+}
+
+function wsSectionRows(list) {
+  const coll = hasCollection();
+  return list.map(s => {
+    const own = collection[s.id] || 0;
+    const ownBadge = coll ? (own > s.have ? `<span class="cl-badge owned">×${own} owned</span>` : `<span class="cl-badge missing">not owned</span>`) : '';
+    return `<div class="cl-item">
+      <span class="cl-id">${s.id}</span>
+      <div class="cl-info">
+        <div class="cl-name">${s.c.name}</div>
+        <div class="cl-sub">${s.c.type} · ${s.c.color}${s.have ? ' · have ×' + s.have : ''}${s.reasons.length ? ' · ' + s.reasons.join(' · ') : ''}</div>
+      </div>
+      <div class="cl-badges">${ownBadge}<button class="ws-add" onclick="wsAdd('${s.id}',1)">+1</button></div>
+    </div>`;
+  }).join('');
+}
+
+function renderWorkshop() {
+  renderWorkshopList();
+  const panel = document.getElementById('resultsPanel');
+  if(!wsDeck.size) {
+    panel.innerHTML = `<div class="section-block"><div class="empty-state">
+      <div class="empty-icon">🛠</div>
+      <div>Add a card and the suggestions update as you build.</div>
+      <div style="margin-top:8px;font-size:.75rem;">Try ST02-010 Heero Yuy, then Wing Gundam, then Gundam Sandrock.</div>
+    </div></div>`;
+    return;
+  }
+  panel.innerHTML = '';
+  const { list, sims } = wsSuggestions();
+  const total = [...wsDeck.values()].reduce((s, q) => s + q, 0);
+
+  const owned = list.filter(x => x.have > 0).slice(0, 8);
+  const fresh = list.filter(x => x.have === 0);
+  const sug = document.createElement('div');
+  sug.className = 'section-block';
+  sug.innerHTML = `<div class="section-head"><span class="section-icon">💡</span>
+    <span class="section-label">Suggested New Cards</span><span class="section-count">${fresh.length}</span></div>
+    <div class="section-sub">Ranked by trait and keyword overlap with your ${total} cards, link partners, and how often they appear in the most similar tournament decks.${wsOwnedOnly ? ' Showing owned cards only.' : ''}</div>
+    <div class="card-list">${fresh.length ? wsSectionRows(fresh.slice(0, 20)) : '<div class="cd-empty">No strong matches yet. Add another card.</div>'}</div>`;
+  panel.appendChild(sug);
+
+  if(owned.length) {
+    const pl = document.createElement('div');
+    pl.className = 'section-block';
+    pl.innerHTML = `<div class="section-head"><span class="section-icon">🧩</span>
+      <span class="section-label">Fill Out Your Playsets</span><span class="section-count">${owned.length}</span></div>
+      <div class="section-sub">Cards already in your list that the similar decks run more copies of.</div>
+      <div class="card-list">${wsSectionRows(owned)}</div>`;
+    panel.appendChild(pl);
+  }
+
+  const allowed = allowedColorSet(wsDeck);
+  const subs = renderSubstitutesSection(
+    [...wsDeck.entries()].map(([id, qty]) => ({ id, qty })), wsDeck, allowed, { swap: true });
+  if(subs) panel.appendChild(subs);
+
+  if(sims.length) {
+    const sd = document.createElement('div');
+    sd.className = 'section-block';
+    sd.innerHTML = `<div class="section-head"><span class="section-icon">📚</span>
+      <span class="section-label">Most Similar Decks</span></div>
+      <div class="card-list">${sims.slice(0, 6).map(s => `<div class="cl-item">
+        <div class="cl-info"><div class="cl-name">${s.deck.name}</div>
+        <div class="cl-sub">${s.deck.format || ''} · ${s.deck.colors || ''} · shares ${s.shared} of your ${wsDeck.size} cards</div></div>
+        <div class="cl-badges"><button class="ws-add" onclick="wsOpenDeck(${JSON.stringify(s.deck.name).replace(/"/g, '&quot;')})">Load</button></div>
+      </div>`).join('')}</div>`;
+    panel.appendChild(sd);
+  }
+}
+
+(function wireWorkshop() {
+  const input = document.getElementById('wsSearch');
+  const box = document.getElementById('wsAutocomplete');
+  let focus = -1;
+  const pick = id => { wsAdd(id, 1); input.value = ''; box.classList.remove('open'); box.innerHTML = ''; input.focus(); };
+  input.addEventListener('input', () => {
+    focus = -1;
+    const res = searchCards(input.value).filter(c => CARD_TYPES.has(c.type));
+    if(!res.length) { box.classList.remove('open'); box.innerHTML = ''; return; }
+    box.innerHTML = res.map(c => `<div class="ac-item" data-id="${c.id}"><span class="ac-id">${c.id}</span><span class="ac-name">${c.name}</span><span class="ac-type">${c.type}</span></div>`).join('');
+    box.classList.add('open');
+    box.querySelectorAll('.ac-item').forEach(it => it.addEventListener('mousedown', e => { e.preventDefault(); pick(it.dataset.id); }));
+  });
+  input.addEventListener('keydown', e => {
+    const items = box.querySelectorAll('.ac-item');
+    if(e.key === 'ArrowDown') { e.preventDefault(); focus = Math.min(focus + 1, items.length - 1); }
+    else if(e.key === 'ArrowUp') { e.preventDefault(); focus = Math.max(focus - 1, -1); }
+    else if(e.key === 'Enter') { e.preventDefault(); const it = items[focus >= 0 ? focus : 0]; if(it) pick(it.dataset.id); return; }
+    else if(e.key === 'Escape') { box.classList.remove('open'); return; }
+    items.forEach((it, i) => it.classList.toggle('focused', i === focus));
+  });
+  input.addEventListener('blur', () => setTimeout(() => box.classList.remove('open'), 120));
+
+  document.getElementById('wsOwnedOnly').addEventListener('change', e => { wsOwnedOnly = e.target.checked; renderWorkshop(); });
+  document.getElementById('wsClear').addEventListener('click', () => { wsDeck = new Map(); wsSave(); renderWorkshop(); });
+  document.getElementById('wsCopy').addEventListener('click', e => {
+    const text = [...wsDeck.entries()].map(([id, q]) => `${q}x ${cards[id].name} (${id})`).join('\n');
+    const btn = e.currentTarget;
+    const done = () => { btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Copy list'; }, 1500); };
+    navigator.clipboard.writeText(text).then(done).catch(() => {});
+  });
+})();
 
 // ==============================
 // INIT
