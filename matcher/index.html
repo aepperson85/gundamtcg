@@ -279,6 +279,14 @@ body::before {
     </div>
   </div>
   <div class="filter-row">
+    <span class="filter-label">Set</span>
+    <div class="chips" id="setChips"></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">Sort</span>
+    <div class="chips" id="sortChips"></div>
+  </div>
+  <div class="filter-row">
     <span class="filter-label">Type</span>
     <div class="chips" id="archetypeChips"></div>
   </div>
@@ -327,6 +335,8 @@ let deckStats = []; // [{deck, missing, pct, missingCards, haveCards}]
 let activeTab = 'pick';
 let activeArchetypes = new Set();
 let activeColors = new Set();
+let activeSets = new Set();
+let sortMode = 'match'; // 'match' | 'newest'
 let searchQuery = '';
 let threshold = 10;
 let expandedDeck = null;
@@ -374,7 +384,38 @@ function computeStats() {
 }
 
 // ===== FILTERS =====
+function eraOf(deck) { return deck.format || 'GD01'; }
+
+function buildSetAndSortFilters() {
+  const setEl = document.getElementById('setChips');
+  [...new Set(allDecks.map(eraOf))].sort().reverse().forEach(era => {
+    const chip = document.createElement('button');
+    chip.className = 'chip'; chip.dataset.val = era;
+    chip.textContent = era;
+    chip.addEventListener('click', () => {
+      if (activeSets.has(era)) { activeSets.delete(era); chip.classList.remove('active'); }
+      else { activeSets.add(era); chip.classList.add('active'); }
+      renderTab();
+    });
+    setEl.appendChild(chip);
+  });
+  const sortEl = document.getElementById('sortChips');
+  [['match','Best match'],['newest','Newest set first']].forEach(([val,label]) => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (val === sortMode ? ' active' : '');
+    chip.textContent = label;
+    chip.addEventListener('click', () => {
+      sortMode = val;
+      sortEl.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderTab();
+    });
+    sortEl.appendChild(chip);
+  });
+}
+
 function buildFilters() {
+  buildSetAndSortFilters();
   const archetypes = [...new Set(allDecks.map(d => d.archetype).filter(Boolean))].sort();
   const archEl = document.getElementById('archetypeChips');
   archetypes.forEach(a => {
@@ -415,6 +456,7 @@ function buildFilters() {
 function filteredStats() {
   const q = searchQuery.toLowerCase().trim();
   return deckStats.filter(({deck, missingCards, haveCards}) => {
+    if (activeSets.size > 0 && !activeSets.has(eraOf(deck))) return false;
     if (activeArchetypes.size > 0 && !activeArchetypes.has(deck.archetype)) return false;
     if (activeColors.size > 0) {
       const deckColors = (deck.colors || '').split('/').map(s => s.trim());
@@ -455,6 +497,11 @@ function renderTab() {
   } else {
     stats.sort((a, b) => b.pct - a.pct || a.deck.name.localeCompare(b.deck.name));
     resultsBar.innerHTML = `<b>${stats.length}</b> deck${stats.length === 1 ? '' : 's'} · your collection covers <b>${collectionCoverage()}%</b> of all tracked decks on average`;
+  }
+
+  if (sortMode === 'newest') {
+    const keep = stats.slice();
+    stats.sort((a, b) => eraOf(b.deck).localeCompare(eraOf(a.deck)) || keep.indexOf(a) - keep.indexOf(b));
   }
 
   if (stats.length === 0) {
@@ -508,6 +555,8 @@ function buildDeckCard(s) {
       <div class="deck-meta">
         <span class="archetype-dot" style="background:${archetypeColor}"></span>
         <span class="archetype-name">${escHtml(deck.archetype || '')}</span>
+        <span style="color:var(--bdr-hi)">·</span>
+        <span style="font-size:.72rem;font-weight:700;color:var(--accent)">${escHtml(eraOf(deck))}</span>
         <span style="color:var(--bdr-hi)">·</span>
         <div class="color-dots">${colorDotsHTML}</div>
         <span style="color:var(--bdr-hi)">·</span>
