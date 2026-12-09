@@ -7,7 +7,7 @@ Community resource for the Gundam Card Game TCG. Browse tournament decks, search
 ```
 index.html          ← Landing page
 decks/index.html    ← Deck browser (filter + search)
-data/decks.json     ← 147 enriched tournament decks
+data/decks.json     ← 264 enriched tournament decks
 data/cards.json     ← 917 cards from GD01–GD05 + ST/EB sets
 ```
 
