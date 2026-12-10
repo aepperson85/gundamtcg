@@ -244,3 +244,22 @@ footer { clip-path: polygon(0 24px, 40px 0, 100% 0, 100% 100%, 0 100%); padding-
 .hero .hero-haro { max-width: 460px; justify-self: center; }
 @media (max-width: 1150px) { .hero { padding-right: 5vw !important; } }
 @media (max-width: 800px) { .hero { padding: 28px 20px 36px !important; } }
+
+/* ===== Round 4: soften small text. Rajdhani stays on headings, nav and buttons; small text uses Inter ===== */
+html:root:not([data-theme="dark"]) { --fg-2:#233b63; --fg-3:#3b5683; }
+body { line-height: 1.6; }
+th, .td-rarity, .td-type, .td-id, .filter-label, .tag, .rarity-badge, .shop-badge, .section-count, .ws-count,
+.card-section-label, .panel-head, .results-count, .hero-eyebrow, .page-eyebrow, .card-id, .card-qty, .threshold-num,
+.cl-badge, .stat-label, .legend-desc, .feature-desc, .hero-desc, .page-desc, .ws-name small, .cl-sub, .deck-meta, td, .card-name, .card-name-text {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+}
+th, .td-type, .td-rarity, .filter-label, .tag, .section-count, .card-section-label, .panel-head, .hero-eyebrow, .page-eyebrow, .stat-label, .results-count {
+  font-weight: 600 !important; letter-spacing: .05em !important; text-transform: uppercase;
+}
+.hero-eyebrow, .page-eyebrow { letter-spacing: .1em !important; font-size: .8rem !important; }
+.rarity-badge, .shop-badge, .cl-badge, .ws-count, .card-qty, .card-id, .td-id, .threshold-num { font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none; }
+.tag { font-size: .72rem !important; }
+.results-count { font-size: .8rem !important; }
+.hero-desc, .page-desc, .feature-desc, .legend-desc { font-weight: 400 !important; line-height: 1.65 !important; }
+td, .card-name, .card-name-text, .cl-sub, .ws-name small, .deck-meta { font-weight: 400 !important; }
+.stat-label { font-size: .75rem !important; }
