@@ -214,3 +214,23 @@ html:root[data-theme="dark"] .chip.active, html:root[data-theme="dark"] .toggle-
 .features-heading, .legend-heading { display:inline-block; background: var(--blue); color:#fff !important; padding: 6px 30px 6px 14px; clip-path: polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%); }
 html:root[data-theme="dark"] .features-heading, html:root[data-theme="dark"] .legend-heading { background: var(--blue-hi); color:#04122b !important; }
 footer { clip-path: polygon(0 24px, 40px 0, 100% 0, 100% 100%, 0 100%); padding-top: 34px !important; }
+
+/* Haro art slots (user-supplied pixel art) */
+.hero-haro, .empty-haro { image-rendering: pixelated; height:auto; }
+.empty-haro { width: 150px; max-width: 40%; display:block; margin: 0 auto 14px; }
+.hero { display:grid !important; grid-template-columns: minmax(240px, 380px) minmax(0, 620px); column-gap: 36px; align-items:start;
+  padding-left: max(20px, calc((100% - 1040px)/2)) !important; }
+.hero > * { grid-column: 2; }
+.hero::before { grid-column: 2; }
+.hero .hero-haro { grid-column: 1; grid-row: 1 / span 6; width: 100%; align-self: center; filter: drop-shadow(0 8px 0 rgba(10,79,196,.18)); }
+.hero > .hero-cta { justify-self: start; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr !important; }
+  .hero > *, .hero::before, .hero .hero-haro { grid-column: 1 !important; grid-row: auto !important; }
+  .hero .hero-haro { width: 220px; margin-bottom: 8px; }
+}
+
+/* keep the diagonal stripes clear of the text */
+.hero { grid-template-columns: minmax(240px, 380px) minmax(0, 520px) !important; }
+.hero::after { width: 16% !important; }
+@media (max-width: 1150px) { .hero::after { display:none; } }
