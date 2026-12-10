@@ -856,6 +856,7 @@ footer {
 
     <div class="section-block">
       <div class="empty-state" id="emptyResults">
+        <img class="empty-haro" src="../assets/haro-green.png" alt="" width="608" height="512">
         <div>Select a card or deck to see theory suggestions.</div>
         <div style="margin-top:8px;font-size:.75rem;">
           Synergy is detected using shared traits, link chains, keyword overlaps,<br>and co-occurrence across the deck database.
@@ -1015,6 +1016,7 @@ function resetResults() {
   document.getElementById('resultsPanel').innerHTML = `
     <div class="section-block">
       <div class="empty-state" id="emptyResults">
+        <img class="empty-haro" src="../assets/haro-green.png" alt="" width="608" height="512">
         <div>Select a card or deck to see theory suggestions.</div>
         <div style="margin-top:8px;font-size:.75rem;">
           Synergy is detected using shared traits, link chains, keyword overlaps,<br>and co-occurrence across the deck database.
@@ -2200,7 +2202,7 @@ function renderWorkshop() {
   const panel = document.getElementById('resultsPanel');
   if(!wsDeck.size) {
     panel.innerHTML = `<div class="section-block"><div class="empty-state">
-      <div class="empty-icon">🛠</div>
+      <img class="empty-haro" src="../assets/haro-green.png" alt="" width="608" height="512">
       <div>Add a card and the suggestions update as you build.</div>
       <div style="margin-top:8px;font-size:.75rem;">Try ST02-010 Heero Yuy, then Wing Gundam, then Gundam Sandrock.</div>
     </div></div>`;

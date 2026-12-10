@@ -234,3 +234,13 @@ footer { clip-path: polygon(0 24px, 40px 0, 100% 0, 100% 100%, 0 100%); padding-
 .hero { grid-template-columns: minmax(240px, 380px) minmax(0, 520px) !important; }
 .hero::after { width: 16% !important; }
 @media (max-width: 1150px) { .hero::after { display:none; } }
+
+/* Round 3: spread the home hero across the full width */
+.hero { grid-template-columns: minmax(260px, 34%) minmax(0, 1fr) !important; column-gap: 4vw !important;
+  padding: 40px 18% 48px 5vw !important; max-width: none !important; }
+.hero::after { width: 15% !important; }
+.hero-title { font-size: clamp(2.4rem, 4.6vw, 4.2rem) !important; max-width: none !important; }
+.hero-desc { max-width: 640px !important; font-size: 1.1rem !important; }
+.hero .hero-haro { max-width: 460px; justify-self: center; }
+@media (max-width: 1150px) { .hero { padding-right: 5vw !important; } }
+@media (max-width: 800px) { .hero { padding: 28px 20px 36px !important; } }
