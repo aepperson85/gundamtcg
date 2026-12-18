@@ -1,6 +1,106 @@
 [
   {
-    "name": "OZ Epyon and Tallgeese",
+    "name": "Andy Wing",
+    "colors": "Green/White",
+    "archetype": "Deploy Damage",
+    "format": "GD06",
+    "source": "Original build: Wing / Endless Waltz Gundam Pilots list made from our own collection",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD05-067",
+        "qty": 3,
+        "name": "Wing Gundam Zero (EW)"
+      },
+      {
+        "id": "ST02-001",
+        "qty": 2,
+        "name": "Wing Gundam"
+      },
+      {
+        "id": "ST02-002",
+        "qty": 4,
+        "name": "Wing Gundam (Bird Mode)"
+      },
+      {
+        "id": "GD05-078",
+        "qty": 4,
+        "name": "Gundam Deathscythe Hell (EW)"
+      },
+      {
+        "id": "GD05-073",
+        "qty": 4,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "ST02-003",
+        "qty": 3,
+        "name": "Gundam Heavyarms"
+      },
+      {
+        "id": "GD05-079",
+        "qty": 3,
+        "name": "Gundam Heavyarms Custom (EW)"
+      },
+      {
+        "id": "ST02-004",
+        "qty": 3,
+        "name": "Gundam Sandrock"
+      },
+      {
+        "id": "GD05-071",
+        "qty": 2,
+        "name": "Gundam Sandrock Custom (EW)"
+      },
+      {
+        "id": "ST02-010",
+        "qty": 4,
+        "name": "Heero Yuy"
+      },
+      {
+        "id": "GD05-098",
+        "qty": 1,
+        "name": "Heero Yuy"
+      },
+      {
+        "id": "GD05-099",
+        "qty": 3,
+        "name": "Trowa Barton"
+      },
+      {
+        "id": "GD05-100",
+        "qty": 2,
+        "name": "Quatre Raberba Winner"
+      },
+      {
+        "id": "ST01-014",
+        "qty": 3,
+        "name": "Unforeseen Incident"
+      },
+      {
+        "id": "GD05-118",
+        "qty": 3,
+        "name": "Incendiary Spark"
+      },
+      {
+        "id": "GD05-120",
+        "qty": 2,
+        "name": "Shining Finger"
+      },
+      {
+        "id": "ST02-013",
+        "qty": 1,
+        "name": "Peaceful Timbre"
+      },
+      {
+        "id": "ST02-016",
+        "qty": 3,
+        "name": "Corsica Base"
+      }
+    ]
+  },
+  {
+    "name": "Andy OZ",
     "colors": "Blue/Red",
     "archetype": "Tempo Aggro",
     "format": "GD06",
