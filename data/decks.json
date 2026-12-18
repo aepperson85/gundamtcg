@@ -273,14 +273,14 @@
         "name": "9th Tactical Testing Sector"
       },
       {
-        "id": "ST02-015",
-        "qty": 2,
-        "name": "Saint Gabriel Institute"
-      },
-      {
         "id": "GD01-107",
         "qty": 3,
         "name": "First Contact"
+      },
+      {
+        "id": "ST14-007",
+        "qty": 2,
+        "name": "Full Armor Unicorn Gundam (Unicorn Mode)"
       }
     ]
   },
