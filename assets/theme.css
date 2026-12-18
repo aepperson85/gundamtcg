@@ -263,3 +263,15 @@ th, .td-type, .td-rarity, .filter-label, .tag, .section-count, .card-section-lab
 .hero-desc, .page-desc, .feature-desc, .legend-desc { font-weight: 400 !important; line-height: 1.65 !important; }
 td, .card-name, .card-name-text, .cl-sub, .ws-name small, .deck-meta { font-weight: 400 !important; }
 .stat-label { font-size: .75rem !important; }
+
+/* Dropdowns (autocomplete) must be able to extend past their panel: no overflow clipping,
+   and the chamfer clip-path reaches well below the box so only the corner is cut. */
+.panel, .section-block, .results-panel, .anchor-bar { overflow: visible !important; }
+.panel, .section-block, .results-panel, .anchor-bar {
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%,
+                     calc(100% - var(--cut)) calc(100% + 700px), 0 calc(100% + 700px), 0 var(--cut)) !important;
+}
+.autocomplete { z-index: 60; }
+.panel .autocomplete { right: calc(var(--cut) + 4px) !important; }
+.panel:focus-within { position: relative; z-index: 10; }
+main, .page, .container { min-height: 60vh; }
