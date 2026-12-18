@@ -1,5 +1,90 @@
 [
   {
+    "name": "OZ Epyon and Tallgeese",
+    "colors": "Blue/Red",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "Original build: pure OZ (Epyon and Tallgeese) list made from our own collection",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD02-002",
+        "qty": 4,
+        "name": "Gundam Epyon"
+      },
+      {
+        "id": "ST12-001",
+        "qty": 3,
+        "name": "Gundam Epyon"
+      },
+      {
+        "id": "ST12-003",
+        "qty": 4,
+        "name": "Tallgeese III"
+      },
+      {
+        "id": "ST02-006",
+        "qty": 4,
+        "name": "Tallgeese"
+      },
+      {
+        "id": "GD02-005",
+        "qty": 3,
+        "name": "Tallgeese"
+      },
+      {
+        "id": "ST02-007",
+        "qty": 4,
+        "name": "Leo"
+      },
+      {
+        "id": "ST02-008",
+        "qty": 3,
+        "name": "Aries"
+      },
+      {
+        "id": "ST02-011",
+        "qty": 4,
+        "name": "Zechs Merquise"
+      },
+      {
+        "id": "ST12-011",
+        "qty": 4,
+        "name": "Milliardo Peacecraft"
+      },
+      {
+        "id": "ST12-016",
+        "qty": 3,
+        "name": "Libra"
+      },
+      {
+        "id": "ST12-013",
+        "qty": 3,
+        "name": "The Final Victor"
+      },
+      {
+        "id": "ST02-014",
+        "qty": 3,
+        "name": "Siege Ploy"
+      },
+      {
+        "id": "GD01-111",
+        "qty": 3,
+        "name": "Battle of Aces"
+      },
+      {
+        "id": "ST13-015",
+        "qty": 3,
+        "name": "Operation to Intercept Solomon"
+      },
+      {
+        "id": "GD05-103",
+        "qty": 2,
+        "name": "Not with Scattershot!"
+      }
+    ]
+  },
+  {
     "name": "Evelyn WFM",
     "colors": "Green",
     "archetype": "Board Synergy",
