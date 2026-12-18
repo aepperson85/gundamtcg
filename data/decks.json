@@ -2,9 +2,9 @@
   {
     "name": "Andy Wing",
     "colors": "Green/White",
-    "archetype": "Deploy Damage",
+    "archetype": "Tempo Aggro",
     "format": "GD06",
-    "source": "Original build: Wing / Endless Waltz Gundam Pilots list made from our own collection",
+    "source": "Original build: Wing / Endless Waltz Gundam Pilots ramp list made from our own collection",
     "card_count": 50,
     "cards": [
       {
@@ -43,14 +43,19 @@
         "name": "Gundam Heavyarms Custom (EW)"
       },
       {
-        "id": "ST02-004",
+        "id": "ST14-008",
         "qty": 3,
-        "name": "Gundam Sandrock"
+        "name": "Gundam Heavyarms Custom (EW)"
       },
       {
         "id": "GD05-071",
         "qty": 2,
         "name": "Gundam Sandrock Custom (EW)"
+      },
+      {
+        "id": "GD01-025",
+        "qty": 2,
+        "name": "Gundam Deathscythe"
       },
       {
         "id": "ST02-010",
@@ -64,18 +69,18 @@
       },
       {
         "id": "GD05-099",
-        "qty": 3,
+        "qty": 4,
         "name": "Trowa Barton"
       },
       {
         "id": "GD05-100",
-        "qty": 2,
+        "qty": 1,
         "name": "Quatre Raberba Winner"
       },
       {
-        "id": "ST01-014",
+        "id": "GD01-107",
         "qty": 3,
-        "name": "Unforeseen Incident"
+        "name": "First Contact"
       },
       {
         "id": "GD05-118",
@@ -83,19 +88,14 @@
         "name": "Incendiary Spark"
       },
       {
-        "id": "GD05-120",
-        "qty": 2,
-        "name": "Shining Finger"
-      },
-      {
-        "id": "ST02-013",
+        "id": "ST01-014",
         "qty": 1,
-        "name": "Peaceful Timbre"
+        "name": "Unforeseen Incident"
       },
       {
-        "id": "ST02-016",
+        "id": "GD05-130",
         "qty": 3,
-        "name": "Corsica Base"
+        "name": "Presidential Office"
       }
     ]
   },
