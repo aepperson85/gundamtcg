@@ -1,5 +1,115 @@
 [
   {
+    "name": "Henry IBO",
+    "colors": "Purple/White",
+    "archetype": "Deploy Damage",
+    "format": "GD06",
+    "source": "Original build: Tekkadan/Teiwaz (Iron-Blooded Orphans) list made from our own collection",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD02-058",
+        "qty": 4,
+        "name": "Ryusei-Go (Graze Custom II)"
+      },
+      {
+        "id": "GD02-062",
+        "qty": 1,
+        "name": "Amida's Hyakuren"
+      },
+      {
+        "id": "GD02-068",
+        "qty": 1,
+        "name": "Gundam Barbatos 3rd Form"
+      },
+      {
+        "id": "GD03-067",
+        "qty": 1,
+        "name": "Rouei"
+      },
+      {
+        "id": "ST05-003",
+        "qty": 4,
+        "name": "CGS Mobile Worker"
+      },
+      {
+        "id": "ST05-004",
+        "qty": 4,
+        "name": "Graze Custom"
+      },
+      {
+        "id": "ST05-002",
+        "qty": 4,
+        "name": "Gundam Barbatos 2nd Form"
+      },
+      {
+        "id": "ST05-006",
+        "qty": 3,
+        "name": "Hyakuren"
+      },
+      {
+        "id": "ST05-005",
+        "qty": 2,
+        "name": "Gundam Gusion Rebake"
+      },
+      {
+        "id": "GD05-059",
+        "qty": 3,
+        "name": "Gundam Barbatos Lupus"
+      },
+      {
+        "id": "GD03-050",
+        "qty": 2,
+        "name": "Gundam Barbatos Lupus"
+      },
+      {
+        "id": "ST05-001",
+        "qty": 1,
+        "name": "Gundam Barbatos 4th Form"
+      },
+      {
+        "id": "GD05-051",
+        "qty": 1,
+        "name": "Gundam Barbatos Lupus Rex"
+      },
+      {
+        "id": "GD05-058",
+        "qty": 2,
+        "name": "Shiden Custom (Ryusei-Go)"
+      },
+      {
+        "id": "GD05-065",
+        "qty": 1,
+        "name": "Landman Rodi"
+      },
+      {
+        "id": "ST05-010",
+        "qty": 4,
+        "name": "Mikazuki Augus"
+      },
+      {
+        "id": "ST05-011",
+        "qty": 4,
+        "name": "Akihiro Altland"
+      },
+      {
+        "id": "ST05-013",
+        "qty": 2,
+        "name": "With Iron and Blood"
+      },
+      {
+        "id": "ST05-015",
+        "qty": 4,
+        "name": "Isaribi"
+      },
+      {
+        "id": "ST05-014",
+        "qty": 2,
+        "name": "Fatal Strike"
+      }
+    ]
+  },
+  {
     "name": "Lupus Control",
     "colors": "Purple/White",
     "archetype": "Control Draw",
