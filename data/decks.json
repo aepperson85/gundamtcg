@@ -213,11 +213,6 @@
         "name": "Gundam Lfrith Thorn"
       },
       {
-        "id": "GD05-031",
-        "qty": 2,
-        "name": "Guel's Dilanza"
-      },
-      {
         "id": "GD05-026",
         "qty": 4,
         "name": "Gundam Aerial Rebuild"
@@ -243,11 +238,6 @@
         "name": "Gundam Calibarn"
       },
       {
-        "id": "ST14-007",
-        "qty": 2,
-        "name": "Full Armor Unicorn Gundam (Unicorn Mode)"
-      },
-      {
         "id": "GD05-088",
         "qty": 4,
         "name": "Prospera Mercury"
@@ -259,12 +249,12 @@
       },
       {
         "id": "GD05-087",
-        "qty": 3,
+        "qty": 1,
         "name": "Lauda Neill"
       },
       {
         "id": "GD04-087",
-        "qty": 2,
+        "qty": 1,
         "name": "Elan Ceres (Enhanced Person Number 5)"
       },
       {
@@ -279,8 +269,18 @@
       },
       {
         "id": "GD04-124",
-        "qty": 1,
+        "qty": 3,
         "name": "9th Tactical Testing Sector"
+      },
+      {
+        "id": "ST02-015",
+        "qty": 2,
+        "name": "Saint Gabriel Institute"
+      },
+      {
+        "id": "GD01-107",
+        "qty": 3,
+        "name": "First Contact"
       }
     ]
   },
