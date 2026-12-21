@@ -257,6 +257,7 @@ body::before {
   color: var(--fg-2);
 }
 .tag-era { border: 1px solid var(--bdr); }
+.tag-mine { color: var(--fg); background: rgba(40,100,230,.14); border: 1px solid rgba(40,100,230,.5); border-left: 4px solid #1c5cd9; }
 .tag-legal { color: var(--fg); background: rgba(40,170,90,.16); border: 1px solid rgba(40,170,90,.55); border-left: 4px solid #28aa5a; }
 .tag-illegal { color: var(--fg); background: rgba(235,140,20,.18); border: 1px solid rgba(235,140,20,.6); border-left: 4px solid #eb8c14; }
 .legal-note { margin: 0 0 10px; padding: 8px 10px; border: 1px solid rgba(235,140,20,.6); border-left: 4px solid #eb8c14; background: rgba(235,140,20,.12); color: var(--fg); font-size: .8rem; }
@@ -452,6 +453,7 @@ body::before {
 </main>
 
 <script src="../assets/legality.js"></script>
+<script src="../assets/mydecks.js"></script>
 <script>
 // ===================== CONFIG =====================
 const ARCHETYPE_META = {
@@ -490,6 +492,8 @@ async function loadData() {
   try { res = await fetch('data/decks.json'); } catch(e) { res = null; }
   if (!res || !res.ok) res = await fetch('../data/decks.json');
   allDecks = await res.json();
+  // Decks saved in this browser (never uploaded) join the list, marked as mine
+  try { GunMyDecks.list().forEach(d => allDecks.unshift(Object.assign({}, d, { _mine: true }))); } catch (e) {}
   try {
     banList = await GunLegality.load();
     allDecks.forEach(d => { d._legal = GunLegality.check(d, banList); });
@@ -687,7 +691,7 @@ function buildDeckCard(deck, highlightQuery) {
       <div class="deck-colors-col">${pipsHtml}</div>
       <div class="deck-info">
         <div class="deck-name">${displayName}</div>
-        <div class="deck-tags">${archetypeTag}${eraTag}${countTag}${legalTag}</div>
+        <div class="deck-tags">${deck._mine ? '<span class="tag tag-mine" title="Saved only in this browser">★ Mine</span>' : ''}${archetypeTag}${eraTag}${countTag}${legalTag}</div>
       </div>
       <span class="expand-icon">▾</span>
     </div>

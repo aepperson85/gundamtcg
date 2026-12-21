@@ -749,6 +749,12 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: none; }
 }
+
+.my-decks { border: 1px solid var(--bdr, #2e4269); padding: 10px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.my-decks-head { font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.my-decks-note { font-weight: 400; text-transform: none; letter-spacing: 0; opacity: .75; margin-left: 6px; font-size: 12px; }
+.my-decks .cd-actions { margin: 0; }
+.my-decks-status { font-size: 12px; min-height: 16px; opacity: .85; }
 </style>
 <link rel="stylesheet" href="../assets/theme.css">
 </head>
@@ -833,6 +839,24 @@ footer {
     <!-- WORKSHOP MODE -->
     <div class="panel" id="panelWorkshop" style="display:none">
       <div class="panel-head">Your Deck <span id="wsCount" class="ws-count"></span></div>
+      <div class="my-decks" id="myDecks">
+        <div class="my-decks-head">My decks <span class="my-decks-note">saved in this browser only</span></div>
+        <select class="deck-select" id="mdPick" aria-label="Load one of my saved decks">
+          <option value="">Load a saved deck…</option>
+        </select>
+        <input class="search-input" id="mdName" type="text" maxlength="80" placeholder="Deck name" autocomplete="off" aria-label="Deck name">
+        <div class="cd-actions">
+          <button class="cd-action-btn" id="mdSave">Save</button>
+          <button class="cd-action-btn secondary" id="mdSaveNew">Save as new</button>
+          <button class="cd-action-btn secondary" id="mdDelete">Delete</button>
+        </div>
+        <div class="cd-actions">
+          <button class="cd-action-btn secondary" id="mdExport">Export backup</button>
+          <button class="cd-action-btn secondary" id="mdImport">Import</button>
+          <input type="file" id="mdFile" accept="application/json,.json" style="display:none">
+        </div>
+        <div class="my-decks-status" id="mdStatus" role="status"></div>
+      </div>
       <div class="search-wrap">
         <input class="search-input" id="wsSearch" type="search" placeholder="Add a card by name or ID…" autocomplete="off" aria-label="Add card to deck">
         <div class="autocomplete" id="wsAutocomplete"></div>
@@ -875,6 +899,7 @@ footer {
 </footer>
 
 <!-- ===== JAVASCRIPT ===== -->
+<script src="../assets/mydecks.js"></script>
 <script>
 'use strict';
 
@@ -978,6 +1003,7 @@ function onDataReady() {
   buildDeckPicker();
   wsLoad();
   buildWsDeckPicker();
+  initMyDecks();
 
   const hasCollection = Object.values(collection).some(q => q > 0);
   if(hasCollection) {
@@ -2136,6 +2162,9 @@ function wsSwap(origId, candId, k) {
 }
 function wsLoadFromDeck(deck) {
   wsDeck = new Map();
+  mdCurrent = null; GunMyDecks.setCurrent(null);
+  const nm = document.getElementById('mdName'); if(nm) nm.value = '';
+  if(typeof mdRefreshPicker === 'function') mdRefreshPicker();
   for(const e of (deck.cards || [])) if(cards[e.id]) wsDeck.set(e.id, Math.min(4, e.qty || 1));
   wsSave();
 }
@@ -2276,7 +2305,7 @@ function renderWorkshop() {
   input.addEventListener('blur', () => setTimeout(() => box.classList.remove('open'), 120));
 
   document.getElementById('wsOwnedOnly').addEventListener('change', e => { wsOwnedOnly = e.target.checked; renderWorkshop(); });
-  document.getElementById('wsClear').addEventListener('click', () => { wsDeck = new Map(); wsSave(); renderWorkshop(); });
+  document.getElementById('wsClear').addEventListener('click', () => { wsDeck = new Map(); wsSave(); mdCurrent = null; GunMyDecks.setCurrent(null); document.getElementById('mdName').value = ''; mdRefreshPicker(); renderWorkshop(); });
   document.getElementById('wsCopy').addEventListener('click', e => {
     const text = [...wsDeck.entries()].map(([id, q]) => `${q}x ${cards[id].name} (${id})`).join('\n');
     const btn = e.currentTarget;
@@ -2284,6 +2313,85 @@ function renderWorkshop() {
     navigator.clipboard.writeText(text).then(done).catch(() => {});
   });
 })();
+
+
+// ==============================
+// MY DECKS (private, this browser only)
+// ==============================
+let mdCurrent = null;   // id of the saved deck the workshop is editing
+const mdStatus = msg => { document.getElementById('mdStatus').textContent = msg; };
+
+function mdDeckFromWorkshop(name) {
+  const entries = [...wsDeck.entries()].map(([id, qty]) => ({ id, qty, name: cards[id].name }));
+  const cols = colorsOfMap(wsDeck).slice(0, 2).join('/');
+  return { name, colors: cols, cards: entries };
+}
+function mdRefreshPicker() {
+  const sel = document.getElementById('mdPick');
+  const list = GunMyDecks.list().sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
+  sel.innerHTML = '<option value="">' + (list.length ? 'Load a saved deck…' : 'No saved decks yet') + '</option>' +
+    list.map(d => `<option value="${d.id}">${d.name.replace(/</g, '&lt;')} · ${d.format} · ${d.card_count} cards</option>`).join('');
+  sel.value = mdCurrent && list.some(d => d.id === mdCurrent) ? mdCurrent : '';
+}
+function mdLoad(id) {
+  const d = GunMyDecks.get(id);
+  if(!d) return;
+  wsDeck = new Map();
+  let missing = 0;
+  for(const e of d.cards) { if(cards[e.id]) wsDeck.set(e.id, Math.min(4, e.qty)); else missing++; }
+  mdCurrent = id; GunMyDecks.setCurrent(id);
+  document.getElementById('mdName').value = d.name;
+  wsSave(); renderWorkshop(); mdRefreshPicker();
+  mdStatus(`Loaded "${d.name}"` + (missing ? `, ${missing} card id(s) not in the database yet were skipped.` : '.'));
+}
+function mdSave(asNew) {
+  const nameEl = document.getElementById('mdName');
+  const name = nameEl.value.trim();
+  if(!wsDeck.size) { mdStatus('Add some cards before saving.'); return; }
+  if(!name) { mdStatus('Give the deck a name first.'); nameEl.focus(); return; }
+  const deck = mdDeckFromWorkshop(name);
+  if(!asNew && mdCurrent && GunMyDecks.get(mdCurrent)) deck.id = mdCurrent;
+  const saved = GunMyDecks.save(deck);
+  if(!saved) { mdStatus('Could not save: browser storage is full or blocked.'); return; }
+  mdCurrent = saved.id; GunMyDecks.setCurrent(saved.id);
+  mdRefreshPicker();
+  mdStatus(`Saved "${saved.name}" (${saved.card_count} cards) on this device.`);
+}
+function initMyDecks() {
+  mdCurrent = GunMyDecks.current();
+  mdRefreshPicker();
+  const cur = mdCurrent && GunMyDecks.get(mdCurrent);
+  if(cur) document.getElementById('mdName').value = cur.name; else mdCurrent = null;
+  document.getElementById('mdPick').addEventListener('change', e => { if(e.target.value) mdLoad(e.target.value); });
+  document.getElementById('mdSave').addEventListener('click', () => mdSave(false));
+  document.getElementById('mdSaveNew').addEventListener('click', () => mdSave(true));
+  document.getElementById('mdDelete').addEventListener('click', () => {
+    const d = mdCurrent && GunMyDecks.get(mdCurrent);
+    if(!d) { mdStatus('Load a saved deck first to delete it.'); return; }
+    if(!confirm(`Delete "${d.name}" from this browser? This cannot be undone.`)) return;
+    GunMyDecks.remove(d.id); mdCurrent = null;
+    document.getElementById('mdName').value = '';
+    mdRefreshPicker(); mdStatus(`Deleted "${d.name}".`);
+  });
+  document.getElementById('mdExport').addEventListener('click', () => {
+    if(!GunMyDecks.list().length) { mdStatus('Nothing to export yet.'); return; }
+    const blob = new Blob([GunMyDecks.exportJson()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'guntcg-my-decks.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    mdStatus('Backup downloaded. Import it on another browser or device to bring your decks along.');
+  });
+  document.getElementById('mdImport').addEventListener('click', () => document.getElementById('mdFile').click());
+  document.getElementById('mdFile').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if(!f) return;
+    try {
+      const n = GunMyDecks.importJson(await f.text());
+      mdRefreshPicker(); mdStatus(`Imported ${n} deck${n === 1 ? '' : 's'}.`);
+    } catch(err) { mdStatus('That file is not a valid decks backup.'); }
+  });
+}
 
 // ==============================
 // INIT
