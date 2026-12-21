@@ -2241,47 +2241,42 @@ function renderWorkshop() {
     return;
   }
   panel.innerHTML = '';
-  try { renderHealthSection(panel); renderVariantsSection(panel); } catch(e) { console.error('analytics failed', e); }
+  try { renderHealthSection(panel); } catch(e) { console.error('health failed', e); }
   const { list, sims } = wsSuggestions();
   const total = [...wsDeck.values()].reduce((s, q) => s + q, 0);
-
   const owned = list.filter(x => x.have > 0).slice(0, 8);
   const fresh = list.filter(x => x.have === 0);
-  const sug = document.createElement('div');
-  sug.className = 'section-block';
-  sug.innerHTML = `<div class="section-head"><span class="section-icon">💡</span>
-    <span class="section-label">Suggested New Cards</span><span class="section-count">${fresh.length}</span></div>
-    <div class="section-sub">Ranked by trait and keyword overlap with your ${total} cards, link partners, and how often they appear in the most similar tournament decks.${wsOwnedOnly ? ' Showing owned cards only.' : ''}</div>
-    <div class="card-list">${fresh.length ? wsSectionRows(fresh.slice(0, 20)) : '<div class="cd-empty">No strong matches yet. Add another card.</div>'}</div>`;
-  panel.appendChild(sug);
 
-  if(owned.length) {
-    const pl = document.createElement('div');
-    pl.className = 'section-block';
-    pl.innerHTML = `<div class="section-head"><span class="section-icon">🧩</span>
-      <span class="section-label">Fill Out Your Playsets</span><span class="section-count">${owned.length}</span></div>
-      <div class="section-sub">Cards already in your list that the similar decks run more copies of.</div>
-      <div class="card-list">${wsSectionRows(owned)}</div>`;
-    panel.appendChild(pl);
-  }
+  let differ = '';
+  try { differ = variantsPaneHtml(); } catch(e) { console.error('variants failed', e); differ = '<div class="hp-body"><div class="hp-intro">Could not compare decks right now.</div></div>'; }
+  const simsHtml = sims.length ? `<div class="card-list">${sims.slice(0, 6).map(s => `<div class="cl-item">
+        <div class="cl-info"><div class="cl-name">${s.deck.name}</div>
+        <div class="cl-sub">${s.deck.format || ''} · ${s.deck.colors || ''} · shares ${s.shared} of your ${wsDeck.size} cards</div></div>
+        <div class="cl-badges"><button class="ws-add" onclick="wsOpenDeck(${JSON.stringify(s.deck.name).replace(/"/g, '&quot;')})">Load</button></div>
+      </div>`).join('')}</div>` : '<div class="hp-body"><div class="hp-intro">No similar decks found yet. Add a few more cards.</div></div>';
+  const TABS = [
+    { id: 'differ', label: 'How decks differ', count: '', html: differ },
+    { id: 'suggest', label: 'Suggested cards', count: fresh.length,
+      html: `<div class="section-sub">Cards that fit your list, ranked by shared traits and keywords, link partners, and how often they appear in the most similar decks.${wsOwnedOnly ? ' Showing owned cards only.' : ''}</div>
+        <div class="card-list">${fresh.length ? wsSectionRows(fresh.slice(0, 20)) : '<div class="cd-empty">No strong matches yet. Add another card.</div>'}</div>` },
+    { id: 'playsets', label: 'Fill playsets', count: owned.length,
+      html: `<div class="section-sub">Cards already in your list that similar decks run more copies of. Press +1 to add a copy.</div>
+        <div class="card-list">${owned.length ? wsSectionRows(owned) : '<div class="cd-empty">Nothing to fill out yet.</div>'}</div>` },
+    { id: 'similar', label: 'Similar decks', count: Math.min(6, sims.length),
+      html: `<div class="section-sub">The decks in the database that share the most cards with yours. Load one to start from it.</div>${simsHtml}` }
+  ];
+  if (!TABS.some(t => t.id === wsTab)) wsTab = 'differ';
+  const box = document.createElement('div');
+  box.className = 'section-block ws-tabs-box';
+  box.innerHTML = `<div class="ws-tabbar" role="tablist">${TABS.map(t => `<button class="ws-tab${t.id === wsTab ? ' active' : ''}" role="tab" aria-selected="${t.id === wsTab}" data-tab="${t.id}" onclick="wsSetTab('${t.id}')">${t.label}${t.count !== '' ? ` <span class="ws-tab-count">${t.count}</span>` : ''}</button>`).join('')}</div>` +
+    TABS.map(t => `<div class="ws-pane" data-pane="${t.id}" role="tabpanel"${t.id === wsTab ? '' : ' hidden'}>${t.html}</div>`).join('');
+  panel.appendChild(box);
 
   const allowed = allowedColorSet(wsDeck);
   const subs = renderSubstitutesSection(
     [...wsDeck.entries()].map(([id, qty]) => ({ id, qty })), wsDeck, allowed, { swap: true });
   if(subs) panel.appendChild(subs);
 
-  if(sims.length) {
-    const sd = document.createElement('div');
-    sd.className = 'section-block';
-    sd.innerHTML = `<div class="section-head"><span class="section-icon">📚</span>
-      <span class="section-label">Most Similar Decks</span></div>
-      <div class="card-list">${sims.slice(0, 6).map(s => `<div class="cl-item">
-        <div class="cl-info"><div class="cl-name">${s.deck.name}</div>
-        <div class="cl-sub">${s.deck.format || ''} · ${s.deck.colors || ''} · shares ${s.shared} of your ${wsDeck.size} cards</div></div>
-        <div class="cl-badges"><button class="ws-add" onclick="wsOpenDeck(${JSON.stringify(s.deck.name).replace(/"/g, '&quot;')})">Load</button></div>
-      </div>`).join('')}</div>`;
-    panel.appendChild(sd);
-  }
 }
 
 (function wireWorkshop() {
@@ -2327,18 +2322,37 @@ const hpFmt = (d, v) => d.pct ? Math.round(v) + '%' : (d.dec ? v.toFixed(d.dec) 
 let hpBan = null;
 if (window.GunLegality) GunLegality.load().then(b => { hpBan = b; if (typeof dataReady !== 'undefined' && dataReady && currentMode === 'workshop') renderWorkshop(); }).catch(() => {});
 
+// One stat as a simple range plot: bar = lowest to highest in the group, line = middle value, marker = you
 function hpRow(d, mine, sp) {
   const lo = Math.min(sp.min, mine), hi = Math.max(sp.max, mine), span = (hi - lo) || 1;
   const pos = v => (100 * (v - lo) / span).toFixed(1);
-  const verdict = mine < sp.p25 - 1e-9 ? 'Lower than most' : mine > sp.p75 + 1e-9 ? 'Higher than most' : 'Typical';
+  const barL = pos(sp.min), barW = Math.max(1.5, pos(sp.max) - pos(sp.min));
   return `<div class="hp-row">
     <div class="hp-label">${hpEsc(d.label)}${d.hint ? `<small>${hpEsc(d.hint)}</small>` : ''}</div>
-    <div class="hp-val">${hpFmt(d, mine)}</div>
-    <div class="hp-track" title="Peers: ${hpFmt(d, sp.min)} to ${hpFmt(d, sp.max)}, middle half ${hpFmt(d, sp.p25)} to ${hpFmt(d, sp.p75)}, median ${hpFmt(d, sp.med)}">
-      <div class="hp-iqr" style="left:${pos(sp.p25)}%;width:${Math.max(1, pos(sp.p75) - pos(sp.p25))}%"></div>
-      <div class="hp-med" style="left:${pos(sp.med)}%"></div>
-      <div class="hp-me" style="left:calc(${pos(mine)}% - 2px)"></div></div>
-    <div class="hp-verdict">${verdict}<br><small>peer median ${hpFmt(d, sp.med)}</small></div></div>`;
+    <div class="hp-plot">
+      <div class="hp-track"><div class="hp-range" style="left:${barL}%;width:${barW}%"></div>
+        <div class="hp-med" style="left:${pos(sp.med)}%"></div>
+        <div class="hp-me" style="left:calc(${pos(mine)}% - 3px)"></div></div>
+      <div class="hp-cap">Similar decks: ${hpFmt(d, sp.min)} to ${hpFmt(d, sp.max)}, middle ${hpFmt(d, sp.med)}</div></div>
+    <div class="hp-val"><small>You</small>${hpFmt(d, mine)}</div></div>`;
+}
+
+// Two-line chart: how many Units you run at each level, against the typical deck
+function hpCurveSvg(you, peer) {
+  const W = 340, H = 130, L = 26, R = 10, T = 10, B = 24;
+  const maxV = Math.max(4, ...you, ...(peer || []));
+  const X = i => L + (W - L - R) * (i - 1) / 7, Y = v => T + (H - T - B) * (1 - v / maxV);
+  const path = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${X(i + 1).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const youV = you.slice(1, 9), peerV = peer ? peer.slice(1, 9) : null;
+  let grid = '';
+  for (const g of [0, Math.round(maxV / 2), maxV]) grid += `<line class="hp-grid" x1="${L}" x2="${W - R}" y1="${Y(g)}" y2="${Y(g)}"/><text class="hp-axis" x="${L - 5}" y="${Y(g) + 3}" text-anchor="end">${g}</text>`;
+  let xl = ''; for (let i = 1; i <= 8; i++) xl += `<text class="hp-axis" x="${X(i)}" y="${H - 8}" text-anchor="middle">${i === 8 ? '8+' : i}</text>`;
+  return `<svg class="hp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Units by level, you compared with typical decks">
+    ${grid}${xl}
+    ${peerV ? `<path class="hp-line-peer" d="${path(peerV)}"/>` : ''}
+    <path class="hp-line-you" d="${path(youV)}"/>
+    ${youV.map((v, i) => `<circle class="hp-dot-you" cx="${X(i + 1).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3"><title>Level ${i + 1}: ${v} of yours</title></circle>`).join('')}
+  </svg>`;
 }
 
 function renderHealthSection(panel) {
@@ -2365,64 +2379,67 @@ function renderHealthSection(panel) {
   for (const d of GunStats.DIMENSIONS) {
     if (d.group !== group) { group = d.group; rows += `<div class="hp-group">${hpEsc(group)}</div>`; }
     rows += showPeers ? hpRow(d, prof[d.key], GunStats.spread(peerProfiles, d.key))
-      : `<div class="hp-row"><div class="hp-label">${hpEsc(d.label)}</div><div class="hp-val">${hpFmt(d, prof[d.key])}</div><div></div><div></div></div>`;
+      : `<div class="hp-row hp-row-plain"><div class="hp-label">${hpEsc(d.label)}</div><div class="hp-val"><small>You</small>${hpFmt(d, prof[d.key])}</div></div>`;
   }
-  // Level curve: yours vs the peer median at each level
-  const maxQ = Math.max(1, ...prof.levelCurve, ...[1,2,3,4,5,6,7,8].map(i => GunStats.spread(peerProfiles.map(p => ({ v: p.levelCurve[i] })), 'v').med));
-  let curve = '';
-  for (let lv = 1; lv <= 8; lv++) {
-    const peerMed = showPeers ? GunStats.spread(peerProfiles.map(p => ({ v: p.levelCurve[lv] })), 'v').med : 0;
-    curve += `<div class="hp-col"><div class="hp-bars">
-      <div class="hp-bar" style="height:${(100 * prof.levelCurve[lv] / maxQ).toFixed(0)}%" title="You: ${prof.levelCurve[lv]}"></div>
-      ${showPeers ? `<div class="hp-bar peer" style="height:${(100 * peerMed / maxQ).toFixed(0)}%" title="Peer median: ${peerMed.toFixed(1)}"></div>` : ''}</div>${lv === 8 ? '8+' : lv}</div>`;
-  }
+  const peerCurve = showPeers ? [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => GunStats.spread(peerProfiles.map(p => ({ v: p.levelCurve[i] })), 'v').med) : null;
   const sec = document.createElement('div');
   sec.className = 'section-block';
   sec.innerHTML = `<div class="section-head"><span class="section-icon">🩺</span><span class="section-label">Deck Health</span></div>
+    <div class="hp-body">
     <div class="hp-chips">${chips.join('')}</div>
-    <div class="section-sub">${showPeers
-      ? `Compared with ${peerProfiles.length} peer decks (${hpEsc(pe.basis)}). The bar shows the middle half of those decks, the line is their median, the blue block is you. Nothing here is good or bad by itself; it shows where your build is unusual.`
-      : 'Not enough similar decks in the database to compare against yet. Showing your own numbers only.'}</div>
-    ${notes.length ? `<ul class="hp-note">${notes.map(n => `<li>${hpEsc(n)}</li>`).join('')}</ul>` : ''}
-    <div class="hp-group">Unit level curve (copies per level)</div>
-    <div class="hp-curve">${curve}</div>
-    <div class="hp-legend"><span><i></i>You</span>${showPeers ? '<span><i class="peer"></i>Peer median</span>' : ''}</div>
-    ${rows}`;
+    <div class="hp-intro">${showPeers
+      ? `Your deck compared with ${peerProfiles.length} similar decks (${hpEsc(pe.basis)}). On each line, the bar runs from the lowest to the highest value in that group, the thin line is the middle value, and the blue marker is your deck.`
+      : 'Not enough similar decks in the database to compare against yet, so these are your own numbers.'}</div>
+    ${notes.length ? `<ul class="hp-warn">${notes.map(n => `<li>${hpEsc(n)}</li>`).join('')}</ul>` : ''}
+    <div class="hp-group">Units by level</div>
+    ${hpCurveSvg(prof.levelCurve, peerCurve)}
+    <div class="hp-legend"><span><i class="you"></i>Your deck</span>${showPeers ? '<span><i class="peer"></i>Typical similar deck</span>' : ''}</div>
+    ${rows}</div>`;
   panel.appendChild(sec);
 }
 
-function renderVariantsSection(panel) {
+// Returns the HTML for the "How decks differ" tab
+function variantsPaneHtml() {
   const v = GunStats.variants(wsDeck, decks, cards);
-  const sec = document.createElement('div');
-  sec.className = 'section-block';
-  const head = `<div class="section-head"><span class="section-icon">🔀</span><span class="section-label">How Similar Decks Differ</span></div>`;
   if (!v.ok) {
-    sec.innerHTML = head + `<div class="section-sub">Only ${v.found} deck${v.found === 1 ? '' : 's'} in the database overlap with this list enough to compare (need ${v.need}). Add more cards, or start from a reference deck.</div>`;
-    panel.appendChild(sec); return;
+    return `<div class="hp-body"><div class="hp-intro">Only ${v.found} deck${v.found === 1 ? '' : 's'} in the database overlap with this list enough to compare (we need ${v.need}). Add more cards, or start from a reference deck.</div></div>`;
   }
   const mine = id => wsDeck.has(id);
   const name = r => hpEsc(r.card.name || r.id);
-  const core = v.core.slice(0, 14).map(r => `<span class="hp-chip${mine(r.id) ? ' ok' : ' warn'}" title="${mine(r.id) ? 'In your list' : 'Not in your list'}">${r.avgCopies.toFixed(1)}x ${name(r)}</span>`).join('');
+  const core = v.core.slice(0, 14).map(r => `<span class="hp-chip${mine(r.id) ? ' ok' : ' warn'}" title="${mine(r.id) ? 'In your list' : 'Missing from your list'}">${r.avgCopies.toFixed(1)}x ${name(r)}</span>`).join('');
   const dims = [...v.dims].sort((a, b) => b.rel - a.rel);
-  const varying = dims.slice(0, 6), agreeing = dims.slice(-3).reverse();
-  const drow = d => `<div class="hp-pair"><b>${hpEsc(d.label)}</b>: decks range ${hpFmt(d, d.min)} to ${hpFmt(d, d.max)}, median ${hpFmt(d, d.med)}. <small>Yours: ${hpFmt(d, d.mine)}</small></div>`;
+  const row = d => hpRow(d, d.mine, d);
   const flex = v.flex.slice(0, 12).map(r => `<div class="hp-flex">
-      <div>${name(r)} <small style="color:var(--fg-3)">${hpEsc(r.id)}</small></div>
+      <div>${name(r)} <small class="hp-id">${hpEsc(r.id)}</small></div>
       <div class="bar" title="${r.count} of ${v.n} decks"><b style="width:${Math.round(r.rate * 100)}%"></b></div>
-      <div>${Math.round(r.rate * 100)}%</div>
+      <div class="hp-pct">${Math.round(r.rate * 100)}%</div>
       <div>${mine(r.id) ? '<span class="hp-mine">in yours</span>' : `<button class="ws-add" onclick="wsAdd('${r.id}',1)">+1</button>`}</div></div>`).join('');
-  const either = v.either.map(e => `<div class="hp-pair"><b>${hpEsc(e.x.card.name)}</b> or <b>${hpEsc(e.y.card.name)}</b><br><small>${e.onlyX} decks run only the first, ${e.onlyY} only the second, ${e.both} run both</small></div>`).join('');
-  const pkg = v.pkg.map(e => `<div class="hp-pair"><b>${hpEsc(e.x.card.name)}</b> and <b>${hpEsc(e.y.card.name)}</b><br><small>show up together in ${e.both} decks and rarely apart</small></div>`).join('');
-  sec.innerHTML = head + `
-    <div class="section-sub">Your list against the ${v.n} closest decks in the database (average overlap ${Math.round(v.avgSim * 100)}%). This shows what players chose, not what won; the data has no win rates.</div>
-    <div class="hp-group">Cards nearly all of them play (green = you have it)</div>
-    <div class="hp-chips">${core || '<span class="hp-note">No card appears in 80% of these decks, so this group is loose.</span>'}</div>
-    <div class="hp-group">Stats that vary the most between them</div>${varying.map(drow).join('')}
-    <div class="hp-group">Stats they agree on</div>${agreeing.map(drow).join('')}
-    <div class="hp-group">Contested cards (share of the ${v.n} decks that run each)</div>${flex || '<div class="hp-note">No contested cards.</div>'}
-    ${either ? `<div class="hp-group">Either/or choices</div>${either}` : ''}
-    ${pkg ? `<div class="hp-group">Packages that move together</div>${pkg}` : ''}`;
-  panel.appendChild(sec);
+  const either = v.either.map(e => `<div class="hp-pair"><b>${hpEsc(e.x.card.name)}</b> <span class="hp-or">or</span> <b>${hpEsc(e.y.card.name)}</b><br><small>${e.onlyX} decks run only the first, ${e.onlyY} only the second, ${e.both} run both</small></div>`).join('');
+  const pkg = v.pkg.map(e => `<div class="hp-pair"><b>${hpEsc(e.x.card.name)}</b> <span class="hp-or">+</span> <b>${hpEsc(e.y.card.name)}</b><br><small>in ${e.both} decks together, rarely seen apart</small></div>`).join('');
+  return `<div class="hp-body">
+    <div class="hp-intro">We found the ${v.n} decks in the database closest to your list. They share about ${Math.round(v.avgSim * 100)}% of their cards with yours. Below is what they all do the same, and where builders made different choices. It shows what players chose, not what won.</div>
+    <div class="hp-group">Cards almost every one of them plays</div>
+    <div class="hp-help">Green means you already run it. Orange means it is missing from your list. The number is the usual copy count.</div>
+    <div class="hp-chips">${core || '<span class="hp-help">No single card shows up in 80% of these decks, so this group is loose.</span>'}</div>
+    <div class="hp-group">Where these decks differ</div>
+    <div class="hp-help">These numbers change the most from deck to deck, so they are where builders make different choices. Bar = lowest to highest, line = middle, blue marker = you.</div>
+    ${dims.slice(0, 6).map(row).join('')}
+    <div class="hp-group">Where they all agree</div>
+    <div class="hp-help">These barely change, so they describe the style of the deck more than personal taste.</div>
+    ${dims.filter(d => d.mean > 0).slice(-3).reverse().map(row).join('')}
+    <div class="hp-group">Cards decks disagree on</div>
+    <div class="hp-help">Some of these decks play the card and others skip it. The bar shows how many of the ${v.n} decks run it. Press +1 to try one in your list.</div>
+    ${flex || '<div class="hp-help">No cards split these decks.</div>'}
+    ${either ? `<div class="hp-group">Either/or choices</div><div class="hp-help">Decks tend to play one of these and not the other. It is usually a choice between two ways of doing the same job.</div>${either}` : ''}
+    ${pkg ? `<div class="hp-group">Cards that come as a set</div><div class="hp-help">These usually show up together, so adding one often means adding the other.</div>${pkg}` : ''}
+  </div>`;
+}
+
+let wsTab = 'differ';
+function wsSetTab(id) {
+  wsTab = id;
+  document.querySelectorAll('.ws-tab').forEach(b => { const on = b.dataset.tab === id; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+  document.querySelectorAll('.ws-pane').forEach(p => { p.hidden = p.dataset.pane !== id; });
 }
 
 // ==============================
