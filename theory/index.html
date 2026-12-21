@@ -114,7 +114,7 @@ body::before {
 /* ===== PAGE HEADER ===== */
 .page-head {
   padding: 36px max(20px, env(safe-area-inset-left, 0px)) 0;
-  max-width: 1100px;
+  max-width: min(1800px, 96vw);
   margin: 0 auto;
 }
 .page-eyebrow {
@@ -148,7 +148,7 @@ body::before {
   gap: 8px;
   margin-bottom: 28px;
   padding: 0 max(20px, env(safe-area-inset-left, 0px));
-  max-width: 1100px;
+  max-width: min(1800px, 96vw);
   margin-left: auto;
   margin-right: auto;
   border-bottom: 1px solid var(--bdr);
@@ -173,10 +173,10 @@ body::before {
 /* ===== MAIN LAYOUT ===== */
 .main {
   padding: 24px max(20px, env(safe-area-inset-left, 0px));
-  max-width: 1100px;
+  max-width: min(1800px, 96vw);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 360px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -346,6 +346,11 @@ body::before {
 
 /* ===== RESULTS PANEL ===== */
 .results-panel { display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 1450px) {
+  .results-panel.ws-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .results-panel.ws-grid > .ws-tabs-box { position: sticky; top: 72px; max-height: calc(100vh - 90px); overflow-y: auto; }
+  .results-panel.ws-grid > .full-row { grid-column: 1 / -1; }
+}
 
 .section-block {
   background: var(--surf);
@@ -2232,6 +2237,7 @@ function wsSectionRows(list) {
 function renderWorkshop() {
   renderWorkshopList();
   const panel = document.getElementById('resultsPanel');
+  panel.classList.remove('ws-grid');
   if(!wsDeck.size) {
     panel.innerHTML = `<div class="section-block"><div class="empty-state">
       <img class="empty-haro" src="../assets/haro-green.png" alt="" width="608" height="512">
@@ -2241,6 +2247,7 @@ function renderWorkshop() {
     return;
   }
   panel.innerHTML = '';
+  panel.classList.add('ws-grid');
   try { renderHealthSection(panel); } catch(e) { console.error('health failed', e); }
   const { list, sims } = wsSuggestions();
   const total = [...wsDeck.values()].reduce((s, q) => s + q, 0);
@@ -2275,7 +2282,7 @@ function renderWorkshop() {
   const allowed = allowedColorSet(wsDeck);
   const subs = renderSubstitutesSection(
     [...wsDeck.entries()].map(([id, qty]) => ({ id, qty })), wsDeck, allowed, { swap: true });
-  if(subs) panel.appendChild(subs);
+  if(subs) { subs.classList.add('full-row'); panel.appendChild(subs); }
 
 }
 
@@ -2339,14 +2346,14 @@ function hpRow(d, mine, sp) {
 
 // Two-line chart: how many Units you run at each level, against the typical deck
 function hpCurveSvg(you, peer) {
-  const W = 340, H = 130, L = 26, R = 10, T = 10, B = 24;
+  const W = 460, H = 160, L = 30, R = 12, T = 12, B = 28;
   const maxV = Math.max(4, ...you, ...(peer || []));
   const X = i => L + (W - L - R) * (i - 1) / 7, Y = v => T + (H - T - B) * (1 - v / maxV);
   const path = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${X(i + 1).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
   const youV = you.slice(1, 9), peerV = peer ? peer.slice(1, 9) : null;
   let grid = '';
   for (const g of [0, Math.round(maxV / 2), maxV]) grid += `<line class="hp-grid" x1="${L}" x2="${W - R}" y1="${Y(g)}" y2="${Y(g)}"/><text class="hp-axis" x="${L - 5}" y="${Y(g) + 3}" text-anchor="end">${g}</text>`;
-  let xl = ''; for (let i = 1; i <= 8; i++) xl += `<text class="hp-axis" x="${X(i)}" y="${H - 8}" text-anchor="middle">${i === 8 ? '8+' : i}</text>`;
+  let xl = ''; for (let i = 1; i <= 8; i++) xl += `<text class="hp-axis" x="${X(i)}" y="${H - 9}" text-anchor="middle">${i === 8 ? '8+' : i}</text>`;
   return `<svg class="hp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Units by level, you compared with typical decks">
     ${grid}${xl}
     ${peerV ? `<path class="hp-line-peer" d="${path(peerV)}"/>` : ''}
