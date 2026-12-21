@@ -26199,5 +26199,3044 @@
     "event": "SB (Card Spiral)",
     "date": "11/3/2026",
     "country": "JP"
+  },
+  {
+    "name": "BW SF-League Militaire (Johannes, Wakefield Regionals)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, Regional at Wakefield Regionals(234), 12/20/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD04-016",
+        "qty": 4,
+        "name": "Zoloat (League Militaire)"
+      },
+      {
+        "id": "GD02-079",
+        "qty": 4,
+        "name": "Rick Dias"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 4,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD04-003",
+        "qty": 4,
+        "name": "Victory Gundam"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 4,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-006",
+        "qty": 4,
+        "name": "V-Dash Gundam"
+      },
+      {
+        "id": "GD01-065",
+        "qty": 2,
+        "name": "Freedom Gundam"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD04-081",
+        "qty": 4,
+        "name": "Üso Ewin"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD04-121",
+        "qty": 4,
+        "name": "Reineforce Jr."
+      }
+    ],
+    "factions": [
+      "League Militaire / Victory Type",
+      "Orb",
+      "League Militaire",
+      "AEUG",
+      "G Team",
+      "Mariemaia Army",
+      "Earth Alliance",
+      "Earth Alliance) (Coordinator"
+    ],
+    "author": "Johannes",
+    "placement": "5th Place",
+    "event": "Regional (Wakefield Regionals(234))",
+    "date": "12/20/2026",
+    "country": "Europe"
+  },
+  {
+    "name": "BW SF-Blockers (rOF4g, Cardshop)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at Cardshop, 12/19/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD06-017",
+        "qty": 4,
+        "name": "GQuuuuuuX"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 4,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 4,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 3,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 3,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 3,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD06-003",
+        "qty": 4,
+        "name": "GQuuuuuuX (Omega Psycommu Released)"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST01-010",
+        "qty": 2,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 2,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-081",
+        "qty": 2,
+        "name": "Amate Yuzuriha (Machu)"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 2,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "ST01-014",
+        "qty": 1,
+        "name": "Unforeseen Incident"
+      },
+      {
+        "id": "GD06-120",
+        "qty": 1,
+        "name": "Hoping for Peace"
+      },
+      {
+        "id": "ST11-016",
+        "qty": 3,
+        "name": "Mad Angler"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "Alphacide",
+      "Coordinator",
+      "-",
+      "G Team",
+      "Mariemaia Army",
+      "Earth Alliance",
+      "Civilian"
+    ],
+    "author": "rOF4g",
+    "placement": "1st Place",
+    "event": "NTC (Cardshop)",
+    "date": "12/19/2026",
+    "country": "JP"
+  },
+  {
+    "name": "MF (Chikin, Arch CS)",
+    "colors": "Red/White",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, ShopEvent at Arch CS, 12/19/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD05-069",
+        "qty": 4,
+        "name": "Gundam Maxter"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 2,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD05-066",
+        "qty": 4,
+        "name": "Shining Gundam"
+      },
+      {
+        "id": "GD05-072",
+        "qty": 4,
+        "name": "Rising Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 2,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD03-035",
+        "qty": 1,
+        "name": "GFreD"
+      },
+      {
+        "id": "GD05-033",
+        "qty": 4,
+        "name": "Master Gundam"
+      },
+      {
+        "id": "GD06-033",
+        "qty": 2,
+        "name": "ZZ Gundam"
+      },
+      {
+        "id": "GD05-097",
+        "qty": 4,
+        "name": "Domon Kasshu"
+      },
+      {
+        "id": "GD05-089",
+        "qty": 3,
+        "name": "Master Asia"
+      },
+      {
+        "id": "GD05-111",
+        "qty": 3,
+        "name": "Airframe Seizure"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD05-121",
+        "qty": 4,
+        "name": "Cyclone Punch"
+      },
+      {
+        "id": "GD05-110",
+        "qty": 4,
+        "name": "Darkness Finger"
+      },
+      {
+        "id": "GD05-120",
+        "qty": 2,
+        "name": "Shining Finger"
+      },
+      {
+        "id": "GD06-120",
+        "qty": 1,
+        "name": "Hoping for Peace"
+      },
+      {
+        "id": "GD01-128",
+        "qty": 1,
+        "name": "Mining Asteroid Palau"
+      },
+      {
+        "id": "GD05-128",
+        "qty": 1,
+        "name": "Gundam Fight"
+      }
+    ],
+    "factions": [
+      "MF",
+      "Shuffle Alliance",
+      "Gundam Fighter",
+      "DG Cells",
+      "-",
+      "G Team",
+      "Mariemaia Army",
+      "Civilian"
+    ],
+    "author": "Chikin",
+    "placement": "1st Place",
+    "event": "ShopEvent (Arch CS)",
+    "date": "12/19/2026",
+    "country": "JP"
+  },
+  {
+    "name": "PB Aggro (Lenard, MadcapGaming)",
+    "colors": "Purple/Blue",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, SB at MadcapGaming, 12/18/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "ST11-009",
+        "qty": 4,
+        "name": "Kapool"
+      },
+      {
+        "id": "GD05-050",
+        "qty": 4,
+        "name": "Gundam Exia Repair"
+      },
+      {
+        "id": "ST11-008",
+        "qty": 4,
+        "name": "Daughseat"
+      },
+      {
+        "id": "ST11-002",
+        "qty": 1,
+        "name": "Acguy"
+      },
+      {
+        "id": "ST11-003",
+        "qty": 3,
+        "name": "Zock"
+      },
+      {
+        "id": "ST11-004",
+        "qty": 3,
+        "name": "ZnO"
+      },
+      {
+        "id": "ST11-007",
+        "qty": 4,
+        "name": "Gundam Leopard"
+      },
+      {
+        "id": "ST01-001",
+        "qty": 3,
+        "name": "Gundam"
+      },
+      {
+        "id": "ST11-001",
+        "qty": 4,
+        "name": "Char's Z'Gok"
+      },
+      {
+        "id": "GD06-012",
+        "qty": 2,
+        "name": "Z'Gok"
+      },
+      {
+        "id": "ST11-006",
+        "qty": 2,
+        "name": "Shamblo"
+      },
+      {
+        "id": "ST01-010",
+        "qty": 3,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "ST11-011",
+        "qty": 4,
+        "name": "Char Aznable"
+      },
+      {
+        "id": "ST11-012",
+        "qty": 3,
+        "name": "Loni Garvey"
+      },
+      {
+        "id": "GD01-100",
+        "qty": 2,
+        "name": "A Show of Resolve"
+      },
+      {
+        "id": "ST11-015",
+        "qty": 2,
+        "name": "A Twinkle from the Abyss"
+      },
+      {
+        "id": "ST02-016",
+        "qty": 2,
+        "name": "Corsica Base"
+      }
+    ],
+    "factions": [
+      "Marine) (Zeon",
+      "Zeon",
+      "Marine",
+      "Celestial Being",
+      "Gundam) (Space Colonies",
+      "Zeon) (Newtype",
+      "Earth Federation) (White Base Team",
+      "Earth Federation) (White Base Team) (Newtype"
+    ],
+    "author": "Lenard",
+    "placement": "1st Place",
+    "event": "SB (MadcapGaming)",
+    "date": "12/18/2026",
+    "country": "PH"
+  },
+  {
+    "name": "BW SF-Blockers (Yanada, Cardbox)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at Cardbox, 12/13/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD04-077",
+        "qty": 3,
+        "name": "Flat (Militia)"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 3,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 4,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 3,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 3,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 4,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD01-066",
+        "qty": 3,
+        "name": "Justice Gundam"
+      },
+      {
+        "id": "GD06-002",
+        "qty": 1,
+        "name": "Infinite Justice Gundam"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST01-010",
+        "qty": 2,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 3,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 3,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD01-100",
+        "qty": 2,
+        "name": "A Show of Resolve"
+      },
+      {
+        "id": "GD06-120",
+        "qty": 1,
+        "name": "Hoping for Peace"
+      },
+      {
+        "id": "GD06-130",
+        "qty": 3,
+        "name": "Soleil"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "Coordinator",
+      "-",
+      "Civilian",
+      "Militia",
+      "G Team",
+      "Mariemaia Army",
+      "Earth Alliance"
+    ],
+    "author": "Yanada",
+    "placement": "1st (5-0)",
+    "event": "NTC (Cardbox)",
+    "date": "12/13/2026",
+    "country": "JP"
+  },
+  {
+    "name": "PG Qubeley-Sazabi (lf2net, Bandai)",
+    "colors": "Purple/Green",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, TW Final + NTC at Bandai, 12/13/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "ST03-008",
+        "qty": 4,
+        "name": "Zaku II"
+      },
+      {
+        "id": "ST03-006",
+        "qty": 4,
+        "name": "Char's Zaku II"
+      },
+      {
+        "id": "GD06-062",
+        "qty": 4,
+        "name": "Gyan Hakuji-Packs (GQ)"
+      },
+      {
+        "id": "GD03-056",
+        "qty": 4,
+        "name": "Gundam Barbatos Adapt"
+      },
+      {
+        "id": "GD02-055",
+        "qty": 4,
+        "name": "Gundam Gusion Rebake"
+      },
+      {
+        "id": "GD06-053",
+        "qty": 2,
+        "name": "Xavier's Gyan Hakuji-Packs (GQ)"
+      },
+      {
+        "id": "GD04-017",
+        "qty": 2,
+        "name": "Zeong"
+      },
+      {
+        "id": "GD06-050",
+        "qty": 1,
+        "name": "Legend Gundam"
+      },
+      {
+        "id": "GD05-049",
+        "qty": 4,
+        "name": "Sazabi"
+      },
+      {
+        "id": "ST13-001",
+        "qty": 4,
+        "name": "Qubeley"
+      },
+      {
+        "id": "ST03-011",
+        "qty": 1,
+        "name": "Char Aznable"
+      },
+      {
+        "id": "ST05-010",
+        "qty": 3,
+        "name": "Mikazuki Augus"
+      },
+      {
+        "id": "GD05-093",
+        "qty": 4,
+        "name": "Char Aznable"
+      },
+      {
+        "id": "ST13-011",
+        "qty": 3,
+        "name": "Haman Karn"
+      },
+      {
+        "id": "GD06-105",
+        "qty": 1,
+        "name": "Grace Under Pressure"
+      },
+      {
+        "id": "GD05-114",
+        "qty": 1,
+        "name": "Widespread Annihilation"
+      },
+      {
+        "id": "GD05-129",
+        "qty": 4,
+        "name": "Axis"
+      }
+    ],
+    "factions": [
+      "Neo Zeon",
+      "Zeon",
+      "Newtype",
+      "Newtype) (Neo Zeon",
+      "Tekkadan / Gundam Frame",
+      "Tekkadan) (Gundam Frame",
+      "Stronghold",
+      "Tekkadan) (Alaya-Vijnana"
+    ],
+    "author": "lf2net",
+    "placement": "3rd (11-2)",
+    "event": "TW Final + NTC (Bandai)",
+    "date": "12/13/2026",
+    "country": "Taiwan"
+  },
+  {
+    "name": "BW SF-Blockers (Delsar, Bookoff)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at Bookoff(35), 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD04-077",
+        "qty": 4,
+        "name": "Flat (Militia)"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 4,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 4,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 4,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 3,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 3,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD01-066",
+        "qty": 3,
+        "name": "Justice Gundam"
+      },
+      {
+        "id": "GD06-002",
+        "qty": 1,
+        "name": "Infinite Justice Gundam"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST01-010",
+        "qty": 1,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 3,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 3,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD01-100",
+        "qty": 1,
+        "name": "A Show of Resolve"
+      },
+      {
+        "id": "GD06-120",
+        "qty": 1,
+        "name": "Hoping for Peace"
+      },
+      {
+        "id": "GD02-129",
+        "qty": 1,
+        "name": "Argama"
+      },
+      {
+        "id": "GD06-130",
+        "qty": 2,
+        "name": "Soleil"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "Coordinator",
+      "-",
+      "Militia",
+      "G Team",
+      "Mariemaia Army",
+      "Earth Alliance",
+      "Civilian"
+    ],
+    "author": "Delsar",
+    "placement": "1st Place",
+    "event": "NTC (Bookoff(35))",
+    "date": "12/12/2026",
+    "country": "JP"
+  },
+  {
+    "name": "BW SF-Blockers (Daniel, TAKGames)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, Regional at TAKGames(164), 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD04-077",
+        "qty": 4,
+        "name": "Flat (Militia)"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 2,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 4,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 4,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 3,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 3,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD01-066",
+        "qty": 4,
+        "name": "Justice Gundam"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 3,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD05-100",
+        "qty": 1,
+        "name": "Quatre Raberba Winner"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 2,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "ST01-014",
+        "qty": 1,
+        "name": "Unforeseen Incident"
+      },
+      {
+        "id": "GD01-100",
+        "qty": 2,
+        "name": "A Show of Resolve"
+      },
+      {
+        "id": "GD06-120",
+        "qty": 1,
+        "name": "Hoping for Peace"
+      },
+      {
+        "id": "GD02-129",
+        "qty": 3,
+        "name": "Argama"
+      },
+      {
+        "id": "GD06-130",
+        "qty": 1,
+        "name": "Soleil"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "-",
+      "Coordinator",
+      "Militia",
+      "Triple Ship Alliance",
+      "G Team",
+      "Earth Alliance",
+      "Civilian"
+    ],
+    "author": "Daniel",
+    "placement": "1st Place",
+    "event": "Regional (TAKGames(164))",
+    "date": "12/12/2026",
+    "country": "Oceania"
+  },
+  {
+    "name": "BG Zeong (Trung, TAKGames)",
+    "colors": "Blue/Green",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, Regional at TAKGames(164), 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "ST03-007",
+        "qty": 4,
+        "name": "Zaku I"
+      },
+      {
+        "id": "ST03-008",
+        "qty": 4,
+        "name": "Zaku II"
+      },
+      {
+        "id": "GD01-008",
+        "qty": 4,
+        "name": "Guntank"
+      },
+      {
+        "id": "GD01-035",
+        "qty": 4,
+        "name": "Zaku II"
+      },
+      {
+        "id": "GD01-026",
+        "qty": 3,
+        "name": "Char's Zaku II"
+      },
+      {
+        "id": "GD01-030",
+        "qty": 3,
+        "name": "Rick Dom"
+      },
+      {
+        "id": "ST03-006",
+        "qty": 4,
+        "name": "Char's Zaku II"
+      },
+      {
+        "id": "GD01-031",
+        "qty": 4,
+        "name": "Gelgoog"
+      },
+      {
+        "id": "GD01-023",
+        "qty": 1,
+        "name": "Char's Gelgoog"
+      },
+      {
+        "id": "GD06-012",
+        "qty": 3,
+        "name": "Z'Gok"
+      },
+      {
+        "id": "GD04-017",
+        "qty": 2,
+        "name": "Zeong"
+      },
+      {
+        "id": "ST03-011",
+        "qty": 4,
+        "name": "Char Aznable"
+      },
+      {
+        "id": "ST01-010",
+        "qty": 1,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "ST11-011",
+        "qty": 3,
+        "name": "Char Aznable"
+      },
+      {
+        "id": "GD05-105",
+        "qty": 3,
+        "name": "Exclusively Defense-Oriented Policy"
+      },
+      {
+        "id": "ST03-016",
+        "qty": 2,
+        "name": "Falmel"
+      },
+      {
+        "id": "ST02-016",
+        "qty": 1,
+        "name": "Corsica Base"
+      }
+    ],
+    "factions": [
+      "Zeon",
+      "Zeon) (Newtype",
+      "Earth Federation) (White Base Team",
+      "Marine",
+      "Zeon) (Warship",
+      "Earth Federation) (White Base Team) (Newtype",
+      "OZ) (Stronghold"
+    ],
+    "author": "Trung",
+    "placement": "2nd Place",
+    "event": "Regional (TAKGames(164))",
+    "date": "12/12/2026",
+    "country": "Oceania"
+  },
+  {
+    "name": "BG Nu (Alexander, TAKGames)",
+    "colors": "Blue/Green",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, Regional at TAKGames(164), 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "ST03-008",
+        "qty": 4,
+        "name": "Zaku II"
+      },
+      {
+        "id": "GD01-008",
+        "qty": 3,
+        "name": "Guntank"
+      },
+      {
+        "id": "GD05-027",
+        "qty": 4,
+        "name": "Jegan"
+      },
+      {
+        "id": "GD01-018",
+        "qty": 1,
+        "name": "ReZEL"
+      },
+      {
+        "id": "GD01-030",
+        "qty": 4,
+        "name": "Rick Dom"
+      },
+      {
+        "id": "GD05-029",
+        "qty": 4,
+        "name": "Kayra's Re-GZ"
+      },
+      {
+        "id": "ST01-001",
+        "qty": 4,
+        "name": "Gundam"
+      },
+      {
+        "id": "GD05-019",
+        "qty": 3,
+        "name": "Re-GZ"
+      },
+      {
+        "id": "GD06-025",
+        "qty": 3,
+        "name": "Re-GZ"
+      },
+      {
+        "id": "GD05-020",
+        "qty": 2,
+        "name": "Nu Gundam"
+      },
+      {
+        "id": "GD05-017",
+        "qty": 4,
+        "name": "Nu Gundam"
+      },
+      {
+        "id": "ST01-010",
+        "qty": 4,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "GD05-085",
+        "qty": 4,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "GD05-105",
+        "qty": 2,
+        "name": "Exclusively Defense-Oriented Policy"
+      },
+      {
+        "id": "ST02-016",
+        "qty": 2,
+        "name": "Corsica Base"
+      },
+      {
+        "id": "GD05-125",
+        "qty": 2,
+        "name": "Ra Cailum"
+      }
+    ],
+    "factions": [
+      "Earth Federation",
+      "Londo Bell",
+      "Zeon",
+      "Earth Federation) (White Base Team",
+      "Earth Federation) (White Base Team) (Newtype",
+      "Newtype",
+      "OZ) (Stronghold",
+      "Stronghold"
+    ],
+    "author": "Alexander",
+    "placement": "T4",
+    "event": "Regional (TAKGames(164))",
+    "date": "12/12/2026",
+    "country": "Oceania"
+  },
+  {
+    "name": "MF (Patsawee, TAKGames)",
+    "colors": "Red/White",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, Regional at TAKGames(164), 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD05-069",
+        "qty": 4,
+        "name": "Gundam Maxter"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 2,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD05-066",
+        "qty": 4,
+        "name": "Shining Gundam"
+      },
+      {
+        "id": "GD05-072",
+        "qty": 4,
+        "name": "Rising Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 2,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD05-033",
+        "qty": 4,
+        "name": "Master Gundam"
+      },
+      {
+        "id": "GD06-033",
+        "qty": 1,
+        "name": "ZZ Gundam"
+      },
+      {
+        "id": "GD05-097",
+        "qty": 4,
+        "name": "Domon Kasshu"
+      },
+      {
+        "id": "GD05-089",
+        "qty": 4,
+        "name": "Master Asia"
+      },
+      {
+        "id": "GD05-111",
+        "qty": 4,
+        "name": "Airframe Seizure"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD05-121",
+        "qty": 4,
+        "name": "Cyclone Punch"
+      },
+      {
+        "id": "GD05-110",
+        "qty": 4,
+        "name": "Darkness Finger"
+      },
+      {
+        "id": "GD05-120",
+        "qty": 3,
+        "name": "Shining Finger"
+      },
+      {
+        "id": "GD01-128",
+        "qty": 1,
+        "name": "Mining Asteroid Palau"
+      },
+      {
+        "id": "GD05-128",
+        "qty": 1,
+        "name": "Gundam Fight"
+      }
+    ],
+    "factions": [
+      "MF",
+      "Shuffle Alliance",
+      "Gundam Fighter",
+      "DG Cells",
+      "-",
+      "G Team",
+      "Mariemaia Army",
+      "Civilian"
+    ],
+    "author": "Patsawee",
+    "placement": "T4",
+    "event": "Regional (TAKGames(164))",
+    "date": "12/12/2026",
+    "country": "Oceania"
+  },
+  {
+    "name": "BW SF-Blockers (Marcus, TAKGames)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, Regional at TAKGames(164), 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD04-077",
+        "qty": 4,
+        "name": "Flat (Militia)"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 3,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 3,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 3,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 3,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 4,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD01-066",
+        "qty": 3,
+        "name": "Justice Gundam"
+      },
+      {
+        "id": "GD06-002",
+        "qty": 1,
+        "name": "Infinite Justice Gundam"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST01-010",
+        "qty": 2,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 3,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 3,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 3,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD01-100",
+        "qty": 2,
+        "name": "A Show of Resolve"
+      },
+      {
+        "id": "GD06-120",
+        "qty": 1,
+        "name": "Hoping for Peace"
+      },
+      {
+        "id": "GD02-129",
+        "qty": 1,
+        "name": "Argama"
+      },
+      {
+        "id": "GD06-130",
+        "qty": 3,
+        "name": "Soleil"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "Coordinator",
+      "-",
+      "Militia",
+      "Civilian",
+      "G Team",
+      "Mariemaia Army",
+      "Earth Alliance"
+    ],
+    "author": "Marcus",
+    "placement": "T8",
+    "event": "Regional (TAKGames(164))",
+    "date": "12/12/2026",
+    "country": "Oceania"
+  },
+  {
+    "name": "BW Orb (Willson, TAKGames)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, Regional at TAKGames(164), 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD01-086",
+        "qty": 4,
+        "name": "Gundam Lfrith"
+      },
+      {
+        "id": "GD02-079",
+        "qty": 4,
+        "name": "Rick Dias"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 4,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 4,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "GD01-068",
+        "qty": 1,
+        "name": "Perfect Strike Gundam"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 3,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 3,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD01-066",
+        "qty": 3,
+        "name": "Justice Gundam"
+      },
+      {
+        "id": "GD06-002",
+        "qty": 1,
+        "name": "Infinite Justice Gundam"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST01-010",
+        "qty": 1,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 2,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD01-100",
+        "qty": 1,
+        "name": "A Show of Resolve"
+      },
+      {
+        "id": "GD02-129",
+        "qty": 2,
+        "name": "Argama"
+      },
+      {
+        "id": "GD06-130",
+        "qty": 1,
+        "name": "Soleil"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "Coordinator",
+      "-",
+      "Vanadis Institute",
+      "AEUG",
+      "G Team",
+      "Mariemaia Army",
+      "Triple Ship Alliance"
+    ],
+    "author": "Willson",
+    "placement": "T8",
+    "event": "Regional (TAKGames(164))",
+    "date": "12/12/2026",
+    "country": "Oceania"
+  },
+  {
+    "name": "MF (Adam, TAKGames)",
+    "colors": "Red/White",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, Regional at TAKGames(164), 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD05-069",
+        "qty": 4,
+        "name": "Gundam Maxter"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 1,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD05-066",
+        "qty": 4,
+        "name": "Shining Gundam"
+      },
+      {
+        "id": "GD05-072",
+        "qty": 4,
+        "name": "Rising Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 2,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "ST12-002",
+        "qty": 2,
+        "name": "Shining Gundam"
+      },
+      {
+        "id": "GD05-033",
+        "qty": 4,
+        "name": "Master Gundam"
+      },
+      {
+        "id": "GD06-033",
+        "qty": 1,
+        "name": "ZZ Gundam"
+      },
+      {
+        "id": "GD05-097",
+        "qty": 4,
+        "name": "Domon Kasshu"
+      },
+      {
+        "id": "GD05-089",
+        "qty": 4,
+        "name": "Master Asia"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD01-111",
+        "qty": 4,
+        "name": "Battle of Aces"
+      },
+      {
+        "id": "GD05-121",
+        "qty": 4,
+        "name": "Cyclone Punch"
+      },
+      {
+        "id": "GD05-110",
+        "qty": 4,
+        "name": "Darkness Finger"
+      },
+      {
+        "id": "GD05-120",
+        "qty": 2,
+        "name": "Shining Finger"
+      },
+      {
+        "id": "GD05-128",
+        "qty": 2,
+        "name": "Gundam Fight"
+      }
+    ],
+    "factions": [
+      "MF",
+      "Shuffle Alliance",
+      "Gundam Fighter",
+      "-",
+      "DG Cells",
+      "Civilian",
+      "Gundam) (Neo Japan",
+      "Stronghold"
+    ],
+    "author": "Adam",
+    "placement": "T8",
+    "event": "Regional (TAKGames(164))",
+    "date": "12/12/2026",
+    "country": "Oceania"
+  },
+  {
+    "name": "PG Qubeley-Sazabi (Ricco K, Bandai)",
+    "colors": "Purple/Green",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, Indonesia Final at Bandai, 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "ST03-008",
+        "qty": 4,
+        "name": "Zaku II"
+      },
+      {
+        "id": "ST03-006",
+        "qty": 4,
+        "name": "Char's Zaku II"
+      },
+      {
+        "id": "GD02-054",
+        "qty": 2,
+        "name": "Gundam Barbatos 1st Form"
+      },
+      {
+        "id": "GD06-062",
+        "qty": 4,
+        "name": "Gyan Hakuji-Packs (GQ)"
+      },
+      {
+        "id": "GD03-056",
+        "qty": 4,
+        "name": "Gundam Barbatos Adapt"
+      },
+      {
+        "id": "GD02-055",
+        "qty": 4,
+        "name": "Gundam Gusion Rebake"
+      },
+      {
+        "id": "GD06-053",
+        "qty": 2,
+        "name": "Xavier's Gyan Hakuji-Packs (GQ)"
+      },
+      {
+        "id": "GD04-017",
+        "qty": 1,
+        "name": "Zeong"
+      },
+      {
+        "id": "GD06-050",
+        "qty": 1,
+        "name": "Legend Gundam"
+      },
+      {
+        "id": "GD05-049",
+        "qty": 4,
+        "name": "Sazabi"
+      },
+      {
+        "id": "ST13-001",
+        "qty": 4,
+        "name": "Qubeley"
+      },
+      {
+        "id": "ST05-010",
+        "qty": 4,
+        "name": "Mikazuki Augus"
+      },
+      {
+        "id": "GD05-093",
+        "qty": 4,
+        "name": "Char Aznable"
+      },
+      {
+        "id": "ST13-011",
+        "qty": 3,
+        "name": "Haman Karn"
+      },
+      {
+        "id": "GD05-114",
+        "qty": 1,
+        "name": "Widespread Annihilation"
+      },
+      {
+        "id": "GD05-129",
+        "qty": 4,
+        "name": "Axis"
+      }
+    ],
+    "factions": [
+      "Neo Zeon",
+      "Zeon",
+      "Newtype",
+      "Newtype) (Neo Zeon",
+      "Tekkadan) (Gundam Frame",
+      "Tekkadan / Gundam Frame",
+      "Tekkadan) (Alaya-Vijnana",
+      "Stronghold"
+    ],
+    "author": "Ricco K",
+    "placement": "1st (6-1)",
+    "event": "Indonesia Final (Bandai)",
+    "date": "12/12/2026",
+    "country": "Indonesia"
+  },
+  {
+    "name": "BW SF-Blockers (Koan, Tsutaya)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at Tsutaya, 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD04-077",
+        "qty": 3,
+        "name": "Flat (Militia)"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 3,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 4,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 4,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 2,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 4,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD01-066",
+        "qty": 2,
+        "name": "Justice Gundam"
+      },
+      {
+        "id": "GD06-002",
+        "qty": 1,
+        "name": "Infinite Justice Gundam"
+      },
+      {
+        "id": "GD03-077",
+        "qty": 1,
+        "name": "Justice Gundam (METEOR)"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST14-001",
+        "qty": 1,
+        "name": "The-O"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 3,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 3,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "ST01-014",
+        "qty": 1,
+        "name": "Unforeseen Incident"
+      },
+      {
+        "id": "GD01-100",
+        "qty": 1,
+        "name": "A Show of Resolve"
+      },
+      {
+        "id": "GD06-120",
+        "qty": 2,
+        "name": "Hoping for Peace"
+      },
+      {
+        "id": "GD02-129",
+        "qty": 2,
+        "name": "Argama"
+      },
+      {
+        "id": "GD06-130",
+        "qty": 1,
+        "name": "Soleil"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "Coordinator",
+      "-",
+      "Civilian",
+      "Militia",
+      "G Team",
+      "Mariemaia Army",
+      "Triple Ship Alliance"
+    ],
+    "author": "Koan",
+    "placement": "1st (4-0)",
+    "event": "NTC (Tsutaya)",
+    "date": "12/12/2026",
+    "country": "JP"
+  },
+  {
+    "name": "BW SF-Blockers (Takezo, Tsutaya)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, StorePrelims at Tsutaya, 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD04-077",
+        "qty": 4,
+        "name": "Flat (Militia)"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 4,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 3,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 4,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 3,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD03-001",
+        "qty": 2,
+        "name": "Gundam NT-1"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 4,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD01-066",
+        "qty": 3,
+        "name": "Justice Gundam"
+      },
+      {
+        "id": "GD06-002",
+        "qty": 1,
+        "name": "Infinite Justice Gundam"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST01-010",
+        "qty": 1,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 3,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 4,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-100",
+        "qty": 2,
+        "name": "A Show of Resolve"
+      },
+      {
+        "id": "GD06-120",
+        "qty": 1,
+        "name": "Hoping for Peace"
+      },
+      {
+        "id": "ST11-016",
+        "qty": 1,
+        "name": "Mad Angler"
+      },
+      {
+        "id": "GD06-130",
+        "qty": 2,
+        "name": "Soleil"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "Coordinator",
+      "Militia",
+      "G Team",
+      "Mariemaia Army",
+      "Civilian",
+      "Earth Alliance",
+      "Triple Ship Alliance"
+    ],
+    "author": "Takezo",
+    "placement": "1st Place",
+    "event": "StorePrelims (Tsutaya)",
+    "date": "12/12/2026",
+    "country": "JP"
+  },
+  {
+    "name": "BW SF-Blockers (yasu, cardshop_Starch)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at cardshop_Starch, 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD04-077",
+        "qty": 4,
+        "name": "Flat (Militia)"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 4,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 4,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD01-073",
+        "qty": 1,
+        "name": "Sword Strike Gundam"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 3,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 4,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 4,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD01-066",
+        "qty": 2,
+        "name": "Justice Gundam"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST01-010",
+        "qty": 1,
+        "name": "Amuro Ray"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 2,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD01-100",
+        "qty": 2,
+        "name": "A Show of Resolve"
+      },
+      {
+        "id": "GD06-130",
+        "qty": 3,
+        "name": "Soleil"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "Coordinator",
+      "-",
+      "Earth Alliance",
+      "Militia",
+      "G Team",
+      "Mariemaia Army",
+      "Civilian"
+    ],
+    "author": "yasu",
+    "placement": "1st Place",
+    "event": "NTC (cardshop_Starch)",
+    "date": "12/12/2026",
+    "country": "JP"
+  },
+  {
+    "name": "PG Zeon Aggro (Tsuna, DuelStadeGanryu)",
+    "colors": "Purple/Green",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, StorePrelims at DuelStadeGanryu(15), 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "ST11-009",
+        "qty": 4,
+        "name": "Kapool"
+      },
+      {
+        "id": "ST03-008",
+        "qty": 4,
+        "name": "Zaku II"
+      },
+      {
+        "id": "GD05-050",
+        "qty": 4,
+        "name": "Gundam Exia Repair"
+      },
+      {
+        "id": "GD06-063",
+        "qty": 4,
+        "name": "GFreD"
+      },
+      {
+        "id": "GD01-030",
+        "qty": 4,
+        "name": "Rick Dom"
+      },
+      {
+        "id": "ST03-006",
+        "qty": 4,
+        "name": "Char's Zaku II"
+      },
+      {
+        "id": "GD01-026",
+        "qty": 3,
+        "name": "Char's Zaku II"
+      },
+      {
+        "id": "GD06-062",
+        "qty": 2,
+        "name": "Gyan Hakuji-Packs (GQ)"
+      },
+      {
+        "id": "GD01-023",
+        "qty": 1,
+        "name": "Char's Gelgoog"
+      },
+      {
+        "id": "GD01-031",
+        "qty": 3,
+        "name": "Gelgoog"
+      },
+      {
+        "id": "GD04-056",
+        "qty": 4,
+        "name": "Sword Impulse Gundam"
+      },
+      {
+        "id": "ST03-011",
+        "qty": 4,
+        "name": "Char Aznable"
+      },
+      {
+        "id": "ST09-008",
+        "qty": 4,
+        "name": "Shinn Asuka"
+      },
+      {
+        "id": "ST05-014",
+        "qty": 3,
+        "name": "Fatal Strike"
+      },
+      {
+        "id": "ST02-016",
+        "qty": 2,
+        "name": "Corsica Base"
+      }
+    ],
+    "factions": [
+      "Zeon",
+      "Marine",
+      "Celestial Being",
+      "Alphacide",
+      "ZAFT / Minerva Squad",
+      "Zeon) (Newtype",
+      "ZAFT / Minerva Squad / Coordinator",
+      "-"
+    ],
+    "author": "Tsuna",
+    "placement": "1st Place",
+    "event": "StorePrelims (DuelStadeGanryu(15))",
+    "date": "12/12/2026",
+    "country": "JP"
+  },
+  {
+    "name": "GW Unicorn (Draz, LGS)",
+    "colors": "Green/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at LGS, 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD04-077",
+        "qty": 4,
+        "name": "Flat (Militia)"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 4,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 2,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 2,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "ST14-007",
+        "qty": 3,
+        "name": "Full Armor Unicorn Gundam (Unicorn Mode)"
+      },
+      {
+        "id": "GD04-066",
+        "qty": 3,
+        "name": "Unicorn Gundam (Awakened)"
+      },
+      {
+        "id": "ST13-001",
+        "qty": 3,
+        "name": "Qubeley"
+      },
+      {
+        "id": "ST14-006",
+        "qty": 4,
+        "name": "Full Armor Unicorn Gundam (Destroy Mode)"
+      },
+      {
+        "id": "ST14-001",
+        "qty": 1,
+        "name": "The-O"
+      },
+      {
+        "id": "ST14-012",
+        "qty": 4,
+        "name": "Banagher Links"
+      },
+      {
+        "id": "GD06-097",
+        "qty": 2,
+        "name": "Harry Ord"
+      },
+      {
+        "id": "ST13-011",
+        "qty": 4,
+        "name": "Haman Karn"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "ST01-014",
+        "qty": 4,
+        "name": "Unforeseen Incident"
+      },
+      {
+        "id": "ST04-012",
+        "qty": 2,
+        "name": "Striker Pack"
+      },
+      {
+        "id": "GD02-129",
+        "qty": 2,
+        "name": "Argama"
+      },
+      {
+        "id": "GD04-130",
+        "qty": 2,
+        "name": "Industrial 7"
+      }
+    ],
+    "factions": [
+      "-",
+      "Gundam) (La+) (Newtype",
+      "Newtype) (Neo Zeon",
+      "Civilian",
+      "Militia",
+      "G Team",
+      "Mariemaia Army",
+      "Newtype) (La+"
+    ],
+    "author": "Draz",
+    "placement": "1st Place",
+    "event": "NTC (LGS)",
+    "date": "12/12/2026",
+    "country": "England"
+  },
+  {
+    "name": "MF (Tofu Shosho, touchxxKDT)",
+    "colors": "Red/White",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at touchxxKDT(26), 12/12/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD05-069",
+        "qty": 4,
+        "name": "Gundam Maxter"
+      },
+      {
+        "id": "GD05-066",
+        "qty": 4,
+        "name": "Shining Gundam"
+      },
+      {
+        "id": "GD05-072",
+        "qty": 4,
+        "name": "Rising Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 2,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD03-035",
+        "qty": 1,
+        "name": "GFreD"
+      },
+      {
+        "id": "GD05-033",
+        "qty": 4,
+        "name": "Master Gundam"
+      },
+      {
+        "id": "GD06-033",
+        "qty": 1,
+        "name": "ZZ Gundam"
+      },
+      {
+        "id": "GD05-097",
+        "qty": 4,
+        "name": "Domon Kasshu"
+      },
+      {
+        "id": "GD05-089",
+        "qty": 4,
+        "name": "Master Asia"
+      },
+      {
+        "id": "GD05-111",
+        "qty": 4,
+        "name": "Airframe Seizure"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD05-121",
+        "qty": 4,
+        "name": "Cyclone Punch"
+      },
+      {
+        "id": "GD05-110",
+        "qty": 4,
+        "name": "Darkness Finger"
+      },
+      {
+        "id": "GD05-120",
+        "qty": 3,
+        "name": "Shining Finger"
+      },
+      {
+        "id": "GD01-128",
+        "qty": 2,
+        "name": "Mining Asteroid Palau"
+      },
+      {
+        "id": "GD05-128",
+        "qty": 1,
+        "name": "Gundam Fight"
+      }
+    ],
+    "factions": [
+      "MF",
+      "Shuffle Alliance",
+      "Gundam Fighter",
+      "DG Cells",
+      "-",
+      "Civilian",
+      "Neo Zeon) (Stronghold",
+      "Zeon"
+    ],
+    "author": "Tofu Shosho",
+    "placement": "1st Place",
+    "event": "NTC (touchxxKDT(26))",
+    "date": "12/12/2026",
+    "country": "JP"
+  },
+  {
+    "name": "BW SF-Blockers (Hayasaka, tcg_paradise)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at tcg_paradise, 12/11/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD01-086",
+        "qty": 3,
+        "name": "Gundam Lfrith"
+      },
+      {
+        "id": "GD02-079",
+        "qty": 2,
+        "name": "Rick Dias"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 4,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 2,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 4,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 4,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 3,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD01-066",
+        "qty": 3,
+        "name": "Justice Gundam"
+      },
+      {
+        "id": "GD06-002",
+        "qty": 2,
+        "name": "Infinite Justice Gundam"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 4,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD02-129",
+        "qty": 3,
+        "name": "Argama"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "Coordinator",
+      "G Team",
+      "Mariemaia Army",
+      "Earth Alliance",
+      "Earth Alliance) (Coordinator",
+      "-",
+      "Vanadis Institute"
+    ],
+    "author": "Hayasaka",
+    "placement": "1st Place",
+    "event": "NTC (tcg_paradise)",
+    "date": "12/11/2026",
+    "country": "JP"
+  },
+  {
+    "name": "PG Qubeley-Sazabi (Seya, Cardlab)",
+    "colors": "Purple/Green",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at Cardlab, 12/9/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "ST03-008",
+        "qty": 2,
+        "name": "Zaku II"
+      },
+      {
+        "id": "ST03-006",
+        "qty": 4,
+        "name": "Char's Zaku II"
+      },
+      {
+        "id": "GD02-054",
+        "qty": 3,
+        "name": "Gundam Barbatos 1st Form"
+      },
+      {
+        "id": "GD06-062",
+        "qty": 4,
+        "name": "Gyan Hakuji-Packs (GQ)"
+      },
+      {
+        "id": "GD03-056",
+        "qty": 4,
+        "name": "Gundam Barbatos Adapt"
+      },
+      {
+        "id": "GD02-055",
+        "qty": 4,
+        "name": "Gundam Gusion Rebake"
+      },
+      {
+        "id": "GD06-053",
+        "qty": 2,
+        "name": "Xavier's Gyan Hakuji-Packs (GQ)"
+      },
+      {
+        "id": "GD04-017",
+        "qty": 1,
+        "name": "Zeong"
+      },
+      {
+        "id": "GD06-050",
+        "qty": 2,
+        "name": "Legend Gundam"
+      },
+      {
+        "id": "GD05-049",
+        "qty": 4,
+        "name": "Sazabi"
+      },
+      {
+        "id": "ST13-001",
+        "qty": 4,
+        "name": "Qubeley"
+      },
+      {
+        "id": "ST05-010",
+        "qty": 4,
+        "name": "Mikazuki Augus"
+      },
+      {
+        "id": "GD05-093",
+        "qty": 4,
+        "name": "Char Aznable"
+      },
+      {
+        "id": "ST13-011",
+        "qty": 4,
+        "name": "Haman Karn"
+      },
+      {
+        "id": "GD05-129",
+        "qty": 4,
+        "name": "Axis"
+      }
+    ],
+    "factions": [
+      "Neo Zeon",
+      "Newtype",
+      "Newtype) (Neo Zeon",
+      "Zeon",
+      "Tekkadan) (Gundam Frame",
+      "Tekkadan / Gundam Frame",
+      "Tekkadan) (Alaya-Vijnana",
+      "Stronghold"
+    ],
+    "author": "Seya",
+    "placement": "1st (5-0)",
+    "event": "NTC (Cardlab)",
+    "date": "12/9/2026",
+    "country": "JP"
+  },
+  {
+    "name": "RG NeoZeon (Lindo, TCSCiel)",
+    "colors": "Red/White",
+    "archetype": "Control Draw",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, SB at TCSCiel, 12/9/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "ST03-008",
+        "qty": 4,
+        "name": "Zaku II"
+      },
+      {
+        "id": "GD06-028",
+        "qty": 4,
+        "name": "Gaza D"
+      },
+      {
+        "id": "ST03-006",
+        "qty": 4,
+        "name": "Char's Zaku II"
+      },
+      {
+        "id": "ST08-005",
+        "qty": 2,
+        "name": "Messer Type-F02 Minelayer"
+      },
+      {
+        "id": "GD01-030",
+        "qty": 4,
+        "name": "Rick Dom"
+      },
+      {
+        "id": "ST13-008",
+        "qty": 2,
+        "name": "Gundam Throne Zwei"
+      },
+      {
+        "id": "GD04-017",
+        "qty": 4,
+        "name": "Zeong"
+      },
+      {
+        "id": "GD02-036",
+        "qty": 2,
+        "name": "Qubeley"
+      },
+      {
+        "id": "ST13-001",
+        "qty": 3,
+        "name": "Qubeley"
+      },
+      {
+        "id": "ST03-011",
+        "qty": 4,
+        "name": "Char Aznable"
+      },
+      {
+        "id": "GD02-091",
+        "qty": 2,
+        "name": "Haman Karn"
+      },
+      {
+        "id": "ST13-011",
+        "qty": 4,
+        "name": "Haman Karn"
+      },
+      {
+        "id": "GD05-111",
+        "qty": 4,
+        "name": "Airframe Seizure"
+      },
+      {
+        "id": "GD05-110",
+        "qty": 4,
+        "name": "Darkness Finger"
+      },
+      {
+        "id": "GD01-126",
+        "qty": 3,
+        "name": "Underground Desert Base"
+      }
+    ],
+    "factions": [
+      "Zeon",
+      "Newtype) (Neo Zeon",
+      "Zeon) (Newtype",
+      "Maganac Corps) (Stronghold",
+      "Mafty",
+      "Gundam) (Trinity",
+      "Neo Zeon",
+      "Neo Zeon) (Newtype"
+    ],
+    "author": "Lindo",
+    "placement": "1st Place",
+    "event": "SB (TCSCiel)",
+    "date": "12/9/2026",
+    "country": "JP"
+  },
+  {
+    "name": "BW SF-Blockers (Sakyo, Cherumo)",
+    "colors": "Blue/White",
+    "archetype": "Board Synergy",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, StorePrelims at Cherumo, 12/8/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD04-077",
+        "qty": 4,
+        "name": "Flat (Militia)"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 4,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD06-077",
+        "qty": 4,
+        "name": "Cannon Illfuto"
+      },
+      {
+        "id": "GD05-010",
+        "qty": 4,
+        "name": "Kira's Strike Rouge"
+      },
+      {
+        "id": "ST04-001",
+        "qty": 3,
+        "name": "Aile Strike Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 4,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD01-066",
+        "qty": 2,
+        "name": "Justice Gundam"
+      },
+      {
+        "id": "GD06-002",
+        "qty": 2,
+        "name": "Infinite Justice Gundam"
+      },
+      {
+        "id": "GD05-002",
+        "qty": 4,
+        "name": "Strike Freedom Gundam"
+      },
+      {
+        "id": "ST04-010",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD05-081",
+        "qty": 4,
+        "name": "Kira Yamato"
+      },
+      {
+        "id": "GD06-082",
+        "qty": 3,
+        "name": "Athrun Zala"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD06-120",
+        "qty": 1,
+        "name": "Hoping for Peace"
+      },
+      {
+        "id": "GD06-130",
+        "qty": 3,
+        "name": "Soleil"
+      }
+    ],
+    "factions": [
+      "Orb",
+      "Coordinator",
+      "Militia",
+      "G Team",
+      "Mariemaia Army",
+      "Civilian",
+      "Earth Alliance) (Coordinator",
+      "-"
+    ],
+    "author": "Sakyo",
+    "placement": "1st (4-0)",
+    "event": "StorePrelims (Cherumo)",
+    "date": "12/8/2026",
+    "country": "JP"
+  },
+  {
+    "name": "MF (ST, Allblue collectibles)",
+    "colors": "Red/White",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at Allblue collectibles(22), 12/8/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD05-069",
+        "qty": 4,
+        "name": "Gundam Maxter"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 1,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD05-066",
+        "qty": 4,
+        "name": "Shining Gundam"
+      },
+      {
+        "id": "GD05-072",
+        "qty": 4,
+        "name": "Rising Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 2,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD03-035",
+        "qty": 1,
+        "name": "GFreD"
+      },
+      {
+        "id": "GD05-033",
+        "qty": 4,
+        "name": "Master Gundam"
+      },
+      {
+        "id": "GD06-033",
+        "qty": 2,
+        "name": "ZZ Gundam"
+      },
+      {
+        "id": "GD05-097",
+        "qty": 4,
+        "name": "Domon Kasshu"
+      },
+      {
+        "id": "GD05-089",
+        "qty": 3,
+        "name": "Master Asia"
+      },
+      {
+        "id": "GD05-111",
+        "qty": 4,
+        "name": "Airframe Seizure"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD05-121",
+        "qty": 4,
+        "name": "Cyclone Punch"
+      },
+      {
+        "id": "GD05-110",
+        "qty": 4,
+        "name": "Darkness Finger"
+      },
+      {
+        "id": "GD05-120",
+        "qty": 2,
+        "name": "Shining Finger"
+      },
+      {
+        "id": "GD06-120",
+        "qty": 1,
+        "name": "Hoping for Peace"
+      },
+      {
+        "id": "GD01-128",
+        "qty": 2,
+        "name": "Mining Asteroid Palau"
+      }
+    ],
+    "factions": [
+      "MF",
+      "Shuffle Alliance",
+      "Gundam Fighter",
+      "DG Cells",
+      "-",
+      "Civilian",
+      "AEUG",
+      "Gundam Team"
+    ],
+    "author": "ST",
+    "placement": "1st Place",
+    "event": "NTC (Allblue collectibles(22))",
+    "date": "12/8/2026",
+    "country": "Singapore"
+  },
+  {
+    "name": "MF (Shirayuki, Corgi)",
+    "colors": "Red/White",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at Corgi(55), 12/8/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "GD05-069",
+        "qty": 4,
+        "name": "Gundam Maxter"
+      },
+      {
+        "id": "GD06-064",
+        "qty": 2,
+        "name": "Altron Gundam (EW)"
+      },
+      {
+        "id": "GD05-066",
+        "qty": 4,
+        "name": "Shining Gundam"
+      },
+      {
+        "id": "GD05-072",
+        "qty": 4,
+        "name": "Rising Gundam"
+      },
+      {
+        "id": "GD04-068",
+        "qty": 2,
+        "name": "Silver Bullet"
+      },
+      {
+        "id": "GD03-035",
+        "qty": 1,
+        "name": "GFreD"
+      },
+      {
+        "id": "GD05-033",
+        "qty": 4,
+        "name": "Master Gundam"
+      },
+      {
+        "id": "GD06-033",
+        "qty": 1,
+        "name": "ZZ Gundam"
+      },
+      {
+        "id": "GD05-097",
+        "qty": 4,
+        "name": "Domon Kasshu"
+      },
+      {
+        "id": "GD05-089",
+        "qty": 4,
+        "name": "Master Asia"
+      },
+      {
+        "id": "GD05-111",
+        "qty": 4,
+        "name": "Airframe Seizure"
+      },
+      {
+        "id": "GD01-118",
+        "qty": 4,
+        "name": "Overflowing Affection"
+      },
+      {
+        "id": "GD05-121",
+        "qty": 4,
+        "name": "Cyclone Punch"
+      },
+      {
+        "id": "GD05-110",
+        "qty": 4,
+        "name": "Darkness Finger"
+      },
+      {
+        "id": "GD05-120",
+        "qty": 2,
+        "name": "Shining Finger"
+      },
+      {
+        "id": "GD01-128",
+        "qty": 1,
+        "name": "Mining Asteroid Palau"
+      },
+      {
+        "id": "GD05-128",
+        "qty": 1,
+        "name": "Gundam Fight"
+      }
+    ],
+    "factions": [
+      "MF",
+      "Shuffle Alliance",
+      "Gundam Fighter",
+      "DG Cells",
+      "-",
+      "G Team",
+      "Mariemaia Army",
+      "Civilian"
+    ],
+    "author": "Shirayuki",
+    "placement": "1st Place",
+    "event": "NTC (Corgi(55))",
+    "date": "12/8/2026",
+    "country": "JP"
+  },
+  {
+    "name": "PB Aggro (Asahinata, Corgi)",
+    "colors": "Purple/Blue",
+    "archetype": "Tempo Aggro",
+    "format": "GD06",
+    "source": "tcgtopdecks-hq.com, NTC at Corgi(55), 12/8/2026",
+    "card_count": 50,
+    "cards": [
+      {
+        "id": "ST11-009",
+        "qty": 4,
+        "name": "Kapool"
+      },
+      {
+        "id": "GD05-050",
+        "qty": 4,
+        "name": "Gundam Exia Repair"
+      },
+      {
+        "id": "GD06-063",
+        "qty": 4,
+        "name": "GFreD"
+      },
+      {
+        "id": "GD01-018",
+        "qty": 4,
+        "name": "ReZEL"
+      },
+      {
+        "id": "GD02-054",
+        "qty": 2,
+        "name": "Gundam Barbatos 1st Form"
+      },
+      {
+        "id": "GD06-017",
+        "qty": 3,
+        "name": "GQuuuuuuX"
+      },
+      {
+        "id": "GD03-056",
+        "qty": 4,
+        "name": "Gundam Barbatos Adapt"
+      },
+      {
+        "id": "GD06-004",
+        "qty": 4,
+        "name": "Gundam GP01"
+      },
+      {
+        "id": "GD05-060",
+        "qty": 1,
+        "name": "Gundam Flauros (Ryusei-Go)"
+      },
+      {
+        "id": "GD06-001",
+        "qty": 3,
+        "name": "Gundam GP01Fb"
+      },
+      {
+        "id": "GD06-003",
+        "qty": 1,
+        "name": "GQuuuuuuX (Omega Psycommu Released)"
+      },
+      {
+        "id": "ST05-010",
+        "qty": 4,
+        "name": "Mikazuki Augus"
+      },
+      {
+        "id": "GD06-080",
+        "qty": 4,
+        "name": "Kou Uraki"
+      },
+      {
+        "id": "GD06-081",
+        "qty": 1,
+        "name": "Amate Yuzuriha (Machu)"
+      },
+      {
+        "id": "GD05-105",
+        "qty": 1,
+        "name": "Exclusively Defense-Oriented Policy"
+      },
+      {
+        "id": "GD04-113",
+        "qty": 1,
+        "name": "Damage Control"
+      },
+      {
+        "id": "ST05-014",
+        "qty": 1,
+        "name": "Fatal Strike"
+      },
+      {
+        "id": "GD06-115",
+        "qty": 1,
+        "name": "Teaching New Techniques"
+      },
+      {
+        "id": "GD05-114",
+        "qty": 1,
+        "name": "Widespread Annihilation"
+      },
+      {
+        "id": "ST02-016",
+        "qty": 2,
+        "name": "Corsica Base"
+      }
+    ],
+    "factions": [
+      "Earth Federation",
+      "Alphacide",
+      "Albion Squad",
+      "Marine",
+      "Celestial Being",
+      "Zeon",
+      "Tekkadan / Gundam Frame",
+      "Tekkadan) (Alaya-Vijnana"
+    ],
+    "author": "Asahinata",
+    "placement": "1st (5-0)",
+    "event": "NTC (Corgi(55))",
+    "date": "12/8/2026",
+    "country": "JP"
   }
 ]
