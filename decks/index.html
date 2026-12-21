@@ -454,6 +454,7 @@ body::before {
 
 <script src="../assets/legality.js"></script>
 <script src="../assets/mydecks.js"></script>
+<script src="../assets/deckstats.js"></script>
 <script>
 // ===================== CONFIG =====================
 const ARCHETYPE_META = {
@@ -486,12 +487,33 @@ let searchQuery = '';
 let openDeckIdx = null;
 
 // ===================== DATA LOAD =====================
+let cardsDb = null;
+const escStat = t => String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+function buildStatsBlock(deck) {
+  if (!cardsDb || !window.GunStats) return '';
+  const p = GunStats.profile(deck, cardsDb);
+  const chip = (l, v) => `<span class="hp-chip">${l}: <b>${v}</b></span>`;
+  const maxQ = Math.max(1, ...p.levelCurve);
+  const curve = [1,2,3,4,5,6,7,8].map(lv => `<div class="hp-col"><div class="hp-bars"><div class="hp-bar" style="height:${(100 * p.levelCurve[lv] / maxQ).toFixed(0)}%" title="${p.levelCurve[lv]} Units"></div></div>${lv === 8 ? '8+' : lv}</div>`).join('');
+  return `<div class="deck-stats"><div class="hp-group">Deck stats</div><div class="hp-chips">` +
+    chip('Units', p.units) + chip('Pilots', p.pilots) + chip('Commands', p.commands) + chip('Bases', p.bases) +
+    chip('Avg Unit Lv', p.avgLevel.toFixed(1)) + chip('Lv 1-2 / 3-4 / 5+', p.early + ' / ' + p.mid + ' / ' + p.late) +
+    chip('Blockers', p.blockers) + chip('Burst', p.burst) + chip('EX makers', p.exMakers) +
+    chip('Linked Units', p.linkable ? p.linkCover + '%' : 'n/a') + chip('Playsets (4x)', p.fourOfs) +
+    `</div><div class="hp-curve">${curve}</div></div>`;
+}
+
 async function loadData() {
   // Try same-dir (artifact), then parent-dir (GitHub Pages /decks/ subfolder)
   let res;
   try { res = await fetch('data/decks.json'); } catch(e) { res = null; }
   if (!res || !res.ok) res = await fetch('../data/decks.json');
   allDecks = await res.json();
+  try {
+    let cr; try { cr = await fetch('data/cards.json'); } catch(e) { cr = null; }
+    if (!cr || !cr.ok) cr = await fetch('../data/cards.json');
+    cardsDb = await cr.json();
+  } catch (e) { cardsDb = null; }
   // Decks saved in this browser (never uploaded) join the list, marked as mine
   try { GunMyDecks.list().forEach(d => allDecks.unshift(Object.assign({}, d, { _mine: true }))); } catch (e) {}
   try {
@@ -696,7 +718,7 @@ function buildDeckCard(deck, highlightQuery) {
       <span class="expand-icon">▾</span>
     </div>
     <div class="deck-body">
-      ${buildLegalNote(deck)}
+      ${buildLegalNote(deck)}${buildStatsBlock(deck)}
       ${buildCardList(deck, highlightQuery)}
     </div>
   `;
