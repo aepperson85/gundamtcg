@@ -257,6 +257,11 @@ body::before {
   color: var(--fg-2);
 }
 .tag-era { border: 1px solid var(--bdr); }
+.tag-legal { color: var(--fg); background: rgba(40,170,90,.16); border: 1px solid rgba(40,170,90,.55); border-left: 4px solid #28aa5a; }
+.tag-illegal { color: var(--fg); background: rgba(235,140,20,.18); border: 1px solid rgba(235,140,20,.6); border-left: 4px solid #eb8c14; }
+.legal-note { margin: 0 0 10px; padding: 8px 10px; border: 1px solid rgba(235,140,20,.6); border-left: 4px solid #eb8c14; background: rgba(235,140,20,.12); color: var(--fg); font-size: .8rem; }
+.legal-note ul { margin: 4px 0 4px 18px; padding: 0; }
+.legal-note a { color: var(--accent); }
 .tag-count { color: var(--fg-3); }
 .expand-icon {
   color: var(--fg-3);
@@ -394,6 +399,7 @@ body::before {
     <a href="../collection/" class="nav-link">Collection</a>
     <a href="../matcher/" class="nav-link">Matcher</a>
     <a href="../theory/" class="nav-link">Theory</a>
+    <a href="../bans/" class="nav-link">Bans</a>
   </nav>
   <button class="theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☀</button>
 </header>
@@ -423,6 +429,10 @@ body::before {
       <span class="filter-label">Era</span>
       <div class="chips" id="eraChips"></div>
     </div>
+    <div class="filter-row">
+      <span class="filter-label">Ban list</span>
+      <div class="chips" id="legalChips"></div>
+    </div>
   </div>
 
   <!-- RESULTS BAR -->
@@ -441,6 +451,7 @@ body::before {
 
 </main>
 
+<script src="../assets/legality.js"></script>
 <script>
 // ===================== CONFIG =====================
 const ARCHETYPE_META = {
@@ -467,6 +478,8 @@ let allDecks = [];
 let activeArchetypes = new Set();
 let activeColors = new Set();
 let activeEras = new Set();
+let activeLegal = new Set();
+let banList = null;
 let searchQuery = '';
 let openDeckIdx = null;
 
@@ -477,7 +490,17 @@ async function loadData() {
   try { res = await fetch('data/decks.json'); } catch(e) { res = null; }
   if (!res || !res.ok) res = await fetch('../data/decks.json');
   allDecks = await res.json();
+  try {
+    banList = await GunLegality.load();
+    allDecks.forEach(d => { d._legal = GunLegality.check(d, banList); });
+  } catch (e) { banList = null; }
   buildFilters();
+  const want = new URLSearchParams(location.search).get('legal');
+  if (banList && (want === 'yes' || want === 'no')) {
+    activeLegal.add(want);
+    document.querySelectorAll('#legalChips .chip').forEach(c => c.classList.toggle('active', c.dataset.value === want));
+    updateClearBtn();
+  }
   render();
 }
 
@@ -537,11 +560,25 @@ function buildFilters() {
     chip.addEventListener('click', () => toggleFilter('era', era, chip));
     eraEl.appendChild(chip);
   });
+
+  // Ban list status (flags only, nothing is hidden unless a chip is chosen)
+  const legalEl = document.getElementById('legalChips');
+  if (!banList) { legalEl.closest('.filter-row').style.display = 'none'; return; }
+  [['yes', 'Legal'], ['no', 'Not legal']].forEach(([val, label]) => {
+    const chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.dataset.value = val;
+    chip.dataset.type = 'legal';
+    chip.textContent = label;
+    chip.addEventListener('click', () => toggleFilter('legal', val, chip));
+    legalEl.appendChild(chip);
+  });
 }
 
 function toggleFilter(type, value, chipEl) {
   const set = type === 'archetype' ? activeArchetypes :
-               type === 'color' ? activeColors : activeEras;
+               type === 'color' ? activeColors :
+               type === 'legal' ? activeLegal : activeEras;
   if (set.has(value)) { set.delete(value); chipEl.classList.remove('active'); }
   else { set.add(value); chipEl.classList.add('active'); }
   render();
@@ -561,6 +598,11 @@ function getFilteredDecks() {
     }
     // Era filter
     if (activeEras.size > 0 && !activeEras.has(deck.format || 'GD01')) return false;
+    // Ban list status: both or neither chip selected shows everything
+    if (activeLegal.size === 1 && deck._legal) {
+      const wantLegal = activeLegal.has('yes');
+      if (deck._legal.legal !== wantLegal) return false;
+    }
     // Search
     if (q) {
       const nameMatch = deck.name.toLowerCase().includes(q);
@@ -625,6 +667,14 @@ function buildDeckCard(deck, highlightQuery) {
   const totalCards = deck.card_count || 0;
   const countTag = `<span class="tag tag-count">${totalCards} cards</span>`;
 
+  // Ban list flag
+  let legalTag = '';
+  if (deck._legal) {
+    legalTag = deck._legal.legal
+      ? `<span class="tag tag-legal" title="Conforms to the current ban list">✓ Legal</span>`
+      : `<span class="tag tag-illegal" title="${escHtml(deck._legal.issues.map(i => i.text).join('; '))}">⚠ Not legal</span>`;
+  }
+
   // Highlighted name
   let displayName = escHtml(deck.name);
   if (highlightQuery && deck.name.toLowerCase().includes(highlightQuery)) {
@@ -637,11 +687,12 @@ function buildDeckCard(deck, highlightQuery) {
       <div class="deck-colors-col">${pipsHtml}</div>
       <div class="deck-info">
         <div class="deck-name">${displayName}</div>
-        <div class="deck-tags">${archetypeTag}${eraTag}${countTag}</div>
+        <div class="deck-tags">${archetypeTag}${eraTag}${countTag}${legalTag}</div>
       </div>
       <span class="expand-icon">▾</span>
     </div>
     <div class="deck-body">
+      ${buildLegalNote(deck)}
       ${buildCardList(deck, highlightQuery)}
     </div>
   `;
@@ -651,6 +702,13 @@ function buildDeckCard(deck, highlightQuery) {
   });
 
   return card;
+}
+
+function buildLegalNote(deck) {
+  if (!deck._legal || deck._legal.legal) return '';
+  const items = deck._legal.issues.map(i => `<li>${escHtml(i.text)}</li>`).join('');
+  return `<div class="legal-note"><strong>Does not conform to the current ban list</strong><ul>${items}</ul>
+    <a href="../bans/">See the ban list</a></div>`;
 }
 
 function buildCardList(deck, highlightQuery) {
@@ -703,7 +761,7 @@ function escRe(s) {
 
 function updateClearBtn() {
   const btn = document.getElementById('clearFilters');
-  const hasFilters = activeArchetypes.size > 0 || activeColors.size > 0 || activeEras.size > 0 || searchQuery;
+  const hasFilters = activeArchetypes.size > 0 || activeColors.size > 0 || activeEras.size > 0 || activeLegal.size > 0 || searchQuery;
   btn.classList.toggle('visible', hasFilters);
 }
 
@@ -728,7 +786,7 @@ searchClear.addEventListener('click', () => {
 
 // ===================== CLEAR FILTERS =====================
 document.getElementById('clearFilters').addEventListener('click', () => {
-  activeArchetypes.clear(); activeColors.clear(); activeEras.clear();
+  activeArchetypes.clear(); activeColors.clear(); activeEras.clear(); activeLegal.clear();
   searchQuery = '';
   searchInput.value = '';
   searchClear.style.display = 'none';

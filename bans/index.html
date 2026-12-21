@@ -1,0 +1,250 @@
+<meta charset="utf-8">
+<title>Gundam TCG Ban List</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+/* ===== TOKENS: Cockpit HUD palette ===== */
+:root {
+  --bg:         #080c14;
+  --surf:       #0f1724;
+  --surf-2:     #172030;
+  --surf-3:     #1f2d42;
+  --bdr:        #243450;
+  --bdr-hi:     #2e4268;
+  --fg:         #d4e6f8;
+  --fg-2:       #7a9ec0;
+  --fg-3:       #4a6a88;
+  --accent:     #e8a020;
+  --accent-dim: rgba(232,160,32,.13);
+  /* card colors */
+  --cB:#4a9eff; --cR:#ff5a5a; --cG:#44cc77; --cP:#bb66ff; --cY:#ffcc33;
+  /* archetypes */
+  --aDD:#ff7744; --aLS:#4a9eff; --aCD:#aa55ff; --aTA:#44cc66;
+  --aBS:#22cccc; --aLSp:#ffaa22; --aTE:#77aa55; --aRT:#8890b8;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:#eef2f8; --surf:#fff; --surf-2:#f3f7fd; --surf-3:#e6edf8;
+    --bdr:#ccd8ec; --bdr-hi:#b8c8e4; --fg:#0e1e36; --fg-2:#3a5878; --fg-3:#7090b4;
+    --accent:#b07010; --accent-dim:rgba(176,112,16,.1);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg:#eef2f8; --surf:#fff; --surf-2:#f3f7fd; --surf-3:#e6edf8;
+  --bdr:#ccd8ec; --bdr-hi:#b8c8e4; --fg:#0e1e36; --fg-2:#3a5878; --fg-3:#7090b4;
+  --accent:#b07010; --accent-dim:rgba(176,112,16,.1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 100;
+  background: var(--surf);
+  border-bottom: 1px solid var(--bdr);
+  padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 52px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--surf);
+  z-index: 101;
+}
+.site-logo {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: .05em;
+  color: var(--accent);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-logo span { color: var(--fg-2); font-weight: 500; }
+.header-nav { display: flex; gap: 4px; margin-left: auto; }
+.nav-link {
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--fg-2);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: color .15s, background .15s;
+}
+.nav-link:hover, .nav-link.active { color: var(--fg); background: var(--surf-2); }
+.nav-link.active { color: var(--accent); }
+.theme-btn {
+  margin-left: 8px;
+  background: none;
+  border: 1px solid var(--bdr);
+  color: var(--fg-3);
+  width: 30px; height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: color .15s, border-color .15s;
+}
+.theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ===== MAIN LAYOUT ===== */
+.main { flex: 1; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); max-width: 1280px; width: 100%; margin: 0 auto; }
+
+
+/* ===== BAN LIST PAGE ===== */
+.page-title { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.6rem; letter-spacing:.03em; color:var(--fg); margin:0 0 6px; }
+.page-sub { color:var(--fg-2); font-size:.9rem; margin:0 0 18px; max-width:70ch; line-height:1.5; }
+.panel { background:var(--surf); border:1px solid var(--bdr); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+.panel h2 { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.15rem; letter-spacing:.03em; color:var(--fg); margin:0 0 4px; text-transform:uppercase; }
+.panel p { color:var(--fg-2); font-size:.85rem; line-height:1.5; margin:0 0 10px; max-width:75ch; }
+.meta-row { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:.8rem; color:var(--fg-2); margin-bottom:8px; }
+.meta-row strong { color:var(--fg); }
+.stat-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:6px; }
+.stat-box { flex:1 1 150px; border:1px solid var(--bdr); background:var(--surf-2); border-radius:8px; padding:10px 12px; }
+.stat-box .num { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.7rem; color:var(--fg); line-height:1; }
+.stat-box .lbl { font-size:.75rem; color:var(--fg-2); margin-top:4px; }
+.stat-box a { color:var(--accent); font-size:.75rem; }
+.card-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; margin-top:6px; }
+.bcard { display:flex; align-items:flex-start; gap:10px; border:1px solid var(--bdr); background:var(--surf-2); border-radius:8px; padding:8px 10px; }
+.bcard .pip { width:10px; height:10px; border-radius:50%; margin-top:5px; flex-shrink:0; box-shadow:0 0 0 1px var(--bdr-hi); }
+.bcard .cid { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.95rem; color:var(--fg); letter-spacing:.03em; }
+.bcard .cname { font-size:.85rem; color:var(--fg); }
+.bcard .cnote { font-size:.75rem; color:var(--fg-2); margin-top:2px; line-height:1.4; }
+.pair-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; }
+.pair-plus { font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--fg-2); }
+.note-box { margin-top:10px; padding:8px 10px; border:1px solid var(--bdr); border-left:4px solid var(--accent); background:var(--surf-2); color:var(--fg); font-size:.8rem; line-height:1.45; }
+.src-list { margin:6px 0 0 18px; padding:0; font-size:.82rem; line-height:1.7; }
+.src-list a { color:var(--accent); }
+.reason-row { display:flex; justify-content:space-between; gap:12px; font-size:.82rem; color:var(--fg); padding:4px 0; border-bottom:1px solid var(--bdr); }
+.reason-row:last-child { border-bottom:0; }
+.reason-row span:last-child { font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--fg); }
+</style>
+<link rel="stylesheet" href="../assets/theme.css">
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="../" class="site-logo">GUNTCG <span>Database</span></a>
+  <nav class="header-nav">
+    <a href="../" class="nav-link">Home</a>
+    <a href="../decks/" class="nav-link">Decks</a>
+    <a href="../collection/" class="nav-link">Collection</a>
+    <a href="../matcher/" class="nav-link">Matcher</a>
+    <a href="../theory/" class="nav-link">Theory</a>
+    <a href="./" class="nav-link active">Bans</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☀</button>
+</header>
+
+<main class="main">
+  <h1 class="page-title">Banned and Restricted List</h1>
+  <p class="page-sub">The list that applies in official and sanctioned tournaments. Home games are up to you. Every deck on this site is still shown, and each one is flagged as conforming or not so you can still learn from how all of them are built.</p>
+
+  <div class="panel" id="overview">
+    <div class="meta-row" id="metaRow">Loading…</div>
+    <div class="stat-row" id="statRow"></div>
+    <div id="reasonRows" style="margin-top:12px"></div>
+  </div>
+
+  <div class="panel"><h2>Banned</h2><p>Cannot be used in a deck or sideboard.</p><div class="card-list" id="bannedList"></div></div>
+  <div class="panel"><h2>Restricted</h2><p>Limited to fewer than four copies.</p><div class="card-list" id="restrictedList"></div></div>
+  <div class="panel"><h2>Banned pairs</h2><p>Each card is legal alone, but the two cannot be in the same deck.</p><div id="pairList"></div></div>
+  <div class="panel">
+    <h2>Vanilla 2/2 Units</h2>
+    <p id="vanillaRule"></p>
+    <div class="card-list" id="vanillaList"></div>
+    <div class="note-box" id="vanillaNote"></div>
+  </div>
+  <div class="panel"><h2>Sources</h2><ul class="src-list" id="srcList"></ul><p id="nextNote" style="margin-top:8px"></p></div>
+</main>
+
+<script src="../assets/legality.js"></script>
+<script>
+const PIP = { Blue:'#4a9eff', Red:'#ff5a5a', Green:'#44cc77', Purple:'#bb66ff', Yellow:'#ffcc33', White:'#e8e8e8' };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let CARDS = {};
+let FALLBACK = {};
+
+function cardBox(id, note) {
+  const c = CARDS[id] || { name: (FALLBACK[id] || '') };
+  const pip = PIP[c.color] || '#888';
+  return `<div class="bcard"><span class="pip" style="background:${pip}"></span><div>
+    <div class="cid">${esc(id)}</div><div class="cname">${esc(c.name || 'Unknown card')}</div>
+    ${note ? `<div class="cnote">${esc(note)}</div>` : ''}</div></div>`;
+}
+
+async function init() {
+  const [list, cardsRes, decksRes] = await Promise.all([
+    GunLegality.load(),
+    fetch('../data/cards.json').then(r => r.json()),
+    fetch('../data/decks.json').then(r => r.json()),
+  ]);
+  CARDS = cardsRes;
+  FALLBACK = (list.vanilla && list.vanilla.fallback_names) || {};
+
+  document.getElementById('metaRow').innerHTML =
+    `<span>Effective <strong>${esc(list.effective)}</strong></span><span>Last checked here <strong>${esc(list.last_checked)}</strong></span>`;
+
+  // Deck conformance summary
+  const results = decksRes.map(d => GunLegality.check(d, list));
+  const ok = results.filter(r => r.legal).length;
+  const bad = results.length - ok;
+  const byType = { banned: 0, restricted: 0, pair: 0, vanilla: 0 };
+  results.forEach(r => { new Set(r.issues.map(i => i.type)).forEach(t => byType[t]++); });
+  document.getElementById('statRow').innerHTML = `
+    <div class="stat-box"><div class="num">${decksRes.length}</div><div class="lbl">decks on this site</div></div>
+    <div class="stat-box"><div class="num">${ok}</div><div class="lbl">conform to the current list</div><a href="../decks/?legal=yes">View legal decks</a></div>
+    <div class="stat-box"><div class="num">${bad}</div><div class="lbl">do not conform</div><a href="../decks/?legal=no">View flagged decks</a></div>`;
+  document.getElementById('reasonRows').innerHTML =
+    `<div class="lbl" style="font-size:.75rem;color:var(--fg-2);margin-bottom:4px">Why decks are flagged (a deck can have more than one reason)</div>` +
+    [['Vanilla 2/2 Units','vanilla'],['Banned pairs','pair'],['Banned card','banned'],['Restricted card over its limit','restricted']]
+      .map(([n,k]) => `<div class="reason-row"><span>${n}</span><span>${byType[k]}</span></div>`).join('');
+
+  document.getElementById('bannedList').innerHTML = list.banned.map(b => cardBox(b.id, b.reason)).join('') || '<p>None</p>';
+  document.getElementById('restrictedList').innerHTML = list.restricted.map(r => cardBox(r.id, `Max ${r.max}. ${r.reason}`)).join('') || '<p>None</p>';
+  document.getElementById('pairList').innerHTML = list.pairs.map(p =>
+    `<div class="pair-row">${cardBox(p.a)}<span class="pair-plus">+</span>${cardBox(p.b)}</div>`).join('');
+  document.getElementById('vanillaRule').textContent = list.vanilla.rule;
+  document.getElementById('vanillaList').innerHTML = list.vanilla.ids.map(id => cardBox(id)).join('');
+  document.getElementById('vanillaNote').textContent = list.vanilla.starter_exemption + ' ' + list.vanilla.maintenance_note;
+  document.getElementById('srcList').innerHTML = list.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a></li>`).join('');
+  document.getElementById('nextNote').textContent = list.next_review_note;
+}
+init().catch(e => { document.getElementById('metaRow').textContent = 'Could not load the ban list: ' + e.message; });
+
+// theme toggle (shared key with the other pages)
+const themeBtn = document.getElementById('themeBtn');
+let currentTheme = null;
+try { currentTheme = localStorage.getItem('guntcg-theme'); } catch(e) {}
+if (currentTheme) { document.documentElement.setAttribute('data-theme', currentTheme); themeBtn.textContent = currentTheme === 'dark' ? '☀' : '🌙'; }
+themeBtn.addEventListener('click', () => {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  themeBtn.textContent = next === 'dark' ? '☀' : '🌙';
+  try { localStorage.setItem('guntcg-theme', next); } catch(e) {}
+});
+</script>

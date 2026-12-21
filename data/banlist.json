@@ -1,0 +1,78 @@
+{
+  "title": "Gundam Card Game Banned and Restricted List",
+  "effective": "2026-07-24",
+  "last_checked": "2026-12-20",
+  "next_review_note": "Bandai says the list is reviewed about every six months and may change with a rule change. Check the official page before any sanctioned event, then update this file.",
+  "sources": [
+    {
+      "label": "Official announcement (Bandai, effective July 24, 2026)",
+      "url": "https://www.gundam-gcg.com/en/news/01_277.html"
+    },
+    {
+      "label": "Official banned and restricted list overview",
+      "url": "https://www.gundam-gcg.com/en/news/01_234.html"
+    },
+    {
+      "label": "Tournament rules guide with the September and GD06 additions (third party)",
+      "url": "https://gamertagmythras.com/blog/gundam-tcg/gundam-card-game-tournament-rules-guide"
+    }
+  ],
+  "banned": [
+    {
+      "id": "GD01-020",
+      "reason": "A blue/purple deck with this card and purple direct damage to enemy Units had a standout win rate."
+    }
+  ],
+  "restricted": [
+    {
+      "id": "ST02-016",
+      "max": 2,
+      "reason": "Limited to 2 copies in a deck and sideboard combined."
+    }
+  ],
+  "pairs": [
+    {
+      "a": "GD01-008",
+      "b": "GD05-015"
+    },
+    {
+      "a": "ST01-010",
+      "b": "ST05-010"
+    }
+  ],
+  "vanilla": {
+    "rule": "Any Unit that is Lv.2, cost 1, 2 AP, 2 HP and has no effects counts as a banned pair with every other matching Unit. In practice a deck may hold up to four copies of one such Unit and none of the others.",
+    "starter_exemption": "The ST05 Iron Bloom starter contains two matching cards and stays legal while its list is unchanged.",
+    "ids": [
+      "GD01-035",
+      "GD01-060",
+      "GD01-085",
+      "GD02-013",
+      "GD02-080",
+      "GD03-032",
+      "GD03-063",
+      "GD04-078",
+      "GD05-014",
+      "GD05-027",
+      "GD05-042",
+      "GD05-062",
+      "GD05-077",
+      "GD06-028",
+      "GD06-047",
+      "GD06-063",
+      "ST01-005",
+      "ST04-008",
+      "ST05-004",
+      "ST05-009",
+      "ST06-004",
+      "ST09-005",
+      "ST10-005",
+      "ST11-008",
+      "ST12-010"
+    ],
+    "maintenance_note": "Matching cards from new sets join automatically at release, so add each new matching card id here.",
+    "fallback_names": {
+      "ST10-005": "Nemo"
+    }
+  }
+}
