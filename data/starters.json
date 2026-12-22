@@ -1,0 +1,51 @@
+{
+  "_note": "Copies per card in each 50-card starter box. Excludes the 10 resource cards, tokens and the random bonus-pack card. Add more starters here as their lists are confirmed.",
+  "starters": [
+    {
+      "code": "ST01",
+      "name": "Heroic Beginnings",
+      "colors": "Blue/White",
+      "deck": {
+        "ST01-001": 2,
+        "ST01-002": 4,
+        "ST01-003": 4,
+        "ST01-004": 3,
+        "ST01-005": 3,
+        "ST01-006": 2,
+        "ST01-007": 4,
+        "ST01-008": 3,
+        "ST01-009": 3,
+        "ST01-010": 4,
+        "ST01-011": 4,
+        "ST01-012": 3,
+        "ST01-013": 3,
+        "ST01-014": 2,
+        "ST01-015": 3,
+        "ST01-016": 3
+      }
+    },
+    {
+      "code": "ST05",
+      "name": "Iron Bloom",
+      "colors": "Purple/Green",
+      "deck": {
+        "ST01-014": 2,
+        "ST05-001": 2,
+        "ST05-002": 4,
+        "ST05-003": 4,
+        "ST05-004": 4,
+        "ST05-005": 4,
+        "ST05-006": 4,
+        "ST05-007": 2,
+        "ST05-008": 4,
+        "ST05-009": 4,
+        "ST05-010": 4,
+        "ST05-011": 2,
+        "ST05-012": 2,
+        "ST05-013": 4,
+        "ST05-014": 2,
+        "ST05-015": 2
+      }
+    }
+  ]
+}
