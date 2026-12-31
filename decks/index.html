@@ -494,7 +494,7 @@ function buildStatsBlock(deck) {
   const p = GunStats.profile(deck, cardsDb);
   const chip = (l, v) => `<span class="hp-chip">${l}: <b>${v}</b></span>`;
   const maxQ = Math.max(1, ...p.levelCurve);
-  const curve = [1,2,3,4,5,6,7,8].map(lv => `<div class="hp-col"><div class="hp-bars"><div class="hp-bar" style="height:${(100 * p.levelCurve[lv] / maxQ).toFixed(0)}%" title="${p.levelCurve[lv]} Units"></div></div>${lv === 8 ? '8+' : lv}</div>`).join('');
+  const curve = [1,2,3,4,5,6,7,8].map(lv => `<div class="hp-col" title="${p.levelCurve[lv]} Units at Lv ${lv === 8 ? '8+' : lv}"><span class="hp-n">${p.levelCurve[lv] || ''}</span><div class="hp-bars"><div class="hp-bar" style="height:${(100 * p.levelCurve[lv] / maxQ).toFixed(0)}%"></div></div><span class="hp-lv">${lv === 8 ? '8+' : lv}</span></div>`).join('');
   return `<div class="deck-stats"><div class="hp-group">Deck stats</div><div class="hp-chips">` +
     chip('Units', p.units) + chip('Pilots', p.pilots) + chip('Commands', p.commands) + chip('Bases', p.bases) +
     chip('Avg Unit Lv', p.avgLevel.toFixed(1)) + chip('Lv 1-2 / 3-4 / 5+', p.early + ' / ' + p.mid + ' / ' + p.late) +
